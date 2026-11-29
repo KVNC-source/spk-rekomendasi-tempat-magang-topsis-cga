@@ -1,0 +1,5 @@
+# Workbooks stay out of the repository: the dataset workbook has a sheet with respondent data
+# (profil_uji). The engine reads data/dataset.json, which tools/xlsx_to_json.py makes from it.
+*.xlsx
+# Excel's lock file while a workbook is open (also matched by the line above; listed on purpose)
+~$*.xlsx
