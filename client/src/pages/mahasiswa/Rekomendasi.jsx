@@ -9,7 +9,7 @@ import {
   EmptyState,
   RelativeTime,
   Skeleton,
-  Divider,
+  PageHeader,
 } from "../../components/ui";
 import FilterSheet from "../../features/rekomendasi/FilterSheet";
 import KompetensiPrioritas from "../../features/rekomendasi/KompetensiPrioritas";
@@ -106,11 +106,7 @@ export default function Rekomendasi() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
-      <header>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Langkah 2 dari 3</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">
-          Rekomendasi Tempat Magang
-        </h1>
+      <PageHeader langkah="Langkah 2 dari 3" judul="Rekomendasi Tempat Magang">
         <div className="mt-2 text-base text-muted">
           {!loaded && <Skeleton className="h-6 w-56" />}
           {loaded && hasil && (
@@ -122,8 +118,7 @@ export default function Rekomendasi() {
           )}
           {loaded && !hasil && "Urutan tempat magang yang paling cocok dengan profilmu."}
         </div>
-        <Divider className="mt-4 text-navy-400" />
-      </header>
+      </PageHeader>
 
       <Card tone="quiet" className="mt-5 flex gap-3">
         <Info aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-navy-700" />

@@ -4,8 +4,8 @@ import {
   Button,
   Card,
   Chip,
-  Divider,
   EmptyState,
+  PageHeader,
   ScoreBar,
   SegmentedProgress,
   Skeleton,
@@ -19,7 +19,6 @@ const MAKS_TERATAS = 3;
 const MAKS_PRIORITAS = 3;
 
 const tautan = "inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4";
-const labelKecil = "font-mono text-xs uppercase tracking-[0.18em]";
 
 /** "Kota Yogyakarta (Cebongan, Ngestiharjo)" -> "Kota Yogyakarta" */
 const kotaSaja = (lokasi) => lokasi.split("(")[0].trim();
@@ -37,11 +36,11 @@ function PenandaBasi({ children }) {
 function BerandaSkeleton() {
   return (
     <div role="status" aria-label="Sedang memuat berandamu" className="space-y-4">
-      <div className="rounded-card bg-navy-900 p-5 md:p-6">
-        <Skeleton className="h-3 w-32 bg-navy-800" />
-        <Skeleton className="mt-3 h-8 w-3/4 bg-navy-800" />
-        <Skeleton className="mt-3 h-4 w-full bg-navy-800" />
-        <Skeleton className="mt-5 h-12 w-48 bg-navy-800" />
+      <div className="rounded-panel bg-navy-50 p-5 md:p-6">
+        <Skeleton className="h-3 w-32" />
+        <Skeleton className="mt-3 h-8 w-3/4" />
+        <Skeleton className="mt-3 h-4 w-full" />
+        <Skeleton className="mt-5 h-12 w-48" />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {[0, 1].map((i) => (
@@ -60,14 +59,14 @@ function LangkahBerikutnya({ langkah }) {
   return (
     <section
       aria-labelledby="langkah"
-      className="on-dark motion-rise rounded-card bg-navy-900 px-5 py-6 text-mist-100 md:px-8 md:py-8"
+      className="motion-rise rounded-panel bg-navy-50 px-5 py-6 md:px-8 md:py-8"
       style={{ "--i": 1 }}
     >
-      <p className={`${labelKecil} text-navy-200`}>Langkah berikutnya</p>
-      <h2 id="langkah" className="mt-2 font-display text-2xl font-semibold leading-tight md:text-3xl">
+      <p className="text-sm font-semibold text-azure-700">Langkah berikutnya</p>
+      <h2 id="langkah" className="mt-2 text-2xl font-semibold leading-tight md:text-3xl text-navy-900">
         {langkah.judul}
       </h2>
-      <p className="mt-2 max-w-xl text-base leading-relaxed text-navy-100">{langkah.keterangan}</p>
+      <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-muted">{langkah.keterangan}</p>
       <Button to={langkah.tombol.ke} size="lg" className="mt-5 w-full sm:w-auto">
         {langkah.tombol.label}
       </Button>
@@ -80,7 +79,7 @@ function KelengkapanProfil({ profil, kelengkapan }) {
   return (
     <Card as="section" aria-labelledby="kelengkapan" className="motion-rise" style={{ "--i": 2 }}>
       <div className="flex items-start justify-between gap-3">
-        <h2 id="kelengkapan" className="font-display text-lg font-semibold leading-tight text-ink">
+        <h2 id="kelengkapan" className="text-lg font-semibold leading-tight text-navy-900">
           Kelengkapan profil
         </h2>
         <Chip tone={lengkap ? "navy" : "neutral"} icon={lengkap ? Check : FilePen}>
@@ -134,7 +133,7 @@ function PilihanTersimpan({ pilihan, item, jumlah, basi }) {
       <Chip tone="navy" icon={BookmarkCheck} className="mb-2">
         Pilihanmu
       </Chip>
-      <h2 id="pilihan-nama" className="font-display text-xl font-semibold leading-snug text-ink">
+      <h2 id="pilihan-nama" className="text-xl font-semibold leading-snug text-navy-900">
         {pilihan.namaPerusahaan}
       </h2>
       <p className="mt-0.5 text-sm text-muted">
@@ -168,7 +167,7 @@ function RekomendasiTeratas({ hasil, basi }) {
   const teratas = hasil.ranking.slice(0, MAKS_TERATAS);
   return (
     <Card as="section" aria-labelledby="teratas" className="motion-rise" style={{ "--i": 4 }}>
-      <h2 id="teratas" className="font-display text-lg font-semibold leading-tight text-ink">
+      <h2 id="teratas" className="text-lg font-semibold leading-tight text-navy-900">
         Rekomendasi teratas
       </h2>
       {basi && <PenandaBasi>Data berubah sejak perhitungan terakhir. Hitung ulang untuk hasil terbaru.</PenandaBasi>}
@@ -208,10 +207,7 @@ export default function Beranda() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
-      <header>
-        <h1 className="motion-rise font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl" style={{ "--i": 0 }}>
-          Halo, {diri.nama}
-        </h1>
+      <PageHeader judul={`Halo, ${diri.nama}`}>
         <p className="mt-2 text-sm text-muted">
           {diri.nim && (
             <>
@@ -225,8 +221,7 @@ export default function Beranda() {
             </>
           )}
         </p>
-        <Divider className="mt-3 text-navy-400" />
-      </header>
+      </PageHeader>
 
       <div className="mt-5 space-y-4">
         {b.load.status === "loading" && <BerandaSkeleton />}

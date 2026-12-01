@@ -33,7 +33,7 @@ export default function KompetensiPrioritas({ ringkasan, stale = false, maks = M
           <Target aria-hidden="true" size={18} />
         </span>
         <div className="min-w-0">
-          <h2 id="sec-prioritas" className="font-display text-lg font-semibold leading-tight text-ink">
+          <h2 id="sec-prioritas" className="text-lg font-semibold leading-tight text-navy-900">
             Kompetensi yang perlu kamu tingkatkan
           </h2>
           <p className="mt-0.5 text-sm text-muted">

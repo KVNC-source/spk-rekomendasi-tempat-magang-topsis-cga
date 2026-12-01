@@ -9,7 +9,7 @@ import {
   EmptyState,
   ScoreBar,
   Skeleton,
-  Divider,
+  PageHeader,
 } from "../../components/ui";
 import ElementTable from "../../features/rekomendasi/ElementTable";
 import { KRITERIA } from "../../features/rekomendasi/kriteria";
@@ -139,12 +139,7 @@ export default function DetailRekomendasi() {
 
       {ready && (
         <>
-          <header className="mt-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Langkah 3 dari 3</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">
-              {item.namaPerusahaan}
-            </h1>
-            <p className="mt-1.5 text-base text-muted">{item.posisi}</p>
+          <PageHeader className="mt-3" langkah="Langkah 3 dari 3" judul={item.namaPerusahaan} deskripsi={item.posisi}>
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Ringkasan tempat magang">
               <li>
                 <Chip tone="azure">
@@ -162,12 +157,11 @@ export default function DetailRekomendasi() {
                 </Chip>
               </li>
             </ul>
-            <Divider className="mt-4 text-navy-400" />
-          </header>
+          </PageHeader>
 
           <div className="mt-5 space-y-4">
             <Card as="section" aria-labelledby="sec-cga" className="motion-rise" style={{ "--i": 0 }}>
-              <h2 id="sec-cga" className="font-display text-xl font-semibold leading-tight">
+              <h2 id="sec-cga" className="text-xl font-semibold leading-tight text-navy-900">
                 Kesesuaian kompetensi
               </h2>
               <ScoreBar label="Kesesuaian kompetensi" value={item.cga.compatibilityScore} countUp className="mt-3" />
@@ -175,7 +169,7 @@ export default function DetailRekomendasi() {
             </Card>
 
             <Card as="section" aria-labelledby="sec-elemen" className="motion-rise" style={{ "--i": 1 }}>
-              <h2 id="sec-elemen" className="font-display text-xl font-semibold leading-tight">
+              <h2 id="sec-elemen" className="text-xl font-semibold leading-tight text-navy-900">
                 Rincian per kompetensi
               </h2>
               <p className="mt-1 max-w-prose text-sm text-muted">
@@ -187,7 +181,7 @@ export default function DetailRekomendasi() {
             </Card>
 
             <Card as="section" aria-labelledby="sec-akhir" className="motion-rise" style={{ "--i": 2 }}>
-              <h2 id="sec-akhir" className="font-display text-xl font-semibold leading-tight">
+              <h2 id="sec-akhir" className="text-xl font-semibold leading-tight text-navy-900">
                 Nilai akhir perbandingan
               </h2>
               <div className="mt-3 flex items-end gap-3">
@@ -211,7 +205,7 @@ export default function DetailRekomendasi() {
                 </div>
               </dl>
 
-              <h3 className="mt-5 text-sm font-semibold text-ink">Nilai tiap kriteria</h3>
+              <h3 className="mt-5 text-sm font-semibold text-navy-900">Nilai tiap kriteria</h3>
               <ul className="mt-1.5 divide-y divide-line">
                 {KRITERIA.map((k) => {
                   const estimate = k.flag && item.flags[k.flag];

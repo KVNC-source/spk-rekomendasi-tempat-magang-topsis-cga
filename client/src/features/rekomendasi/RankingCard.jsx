@@ -15,7 +15,7 @@ const shortLokasi = (lokasi) => lokasi.split("(")[0].trim();
 export default function RankingCard({ item, kotaAsal, motion }) {
   const top = item.rank === 1;
   const { values, flags } = item;
-  const tone = top ? "ondark" : "navy";
+  const tone = "navy";
   const gaps = item.kesenjangan;
   const shownGaps = gaps.slice(0, MAX_GAPS_SHOWN);
 
@@ -25,8 +25,8 @@ export default function RankingCard({ item, kotaAsal, motion }) {
   return (
     <article
       aria-labelledby={`rek-${item.id}`}
-      className={`${motion.className} rounded-card p-4 md:p-5 ${
-        top ? "on-dark bg-navy-900 text-mist-100" : "border border-line bg-surface"
+      className={`${motion.className} rounded-card p-4 text-ink md:p-5 ${
+        top ? "border-2 border-azure-500 bg-surface shadow-lg shadow-navy-900/10" : "border border-mist-200 bg-surface shadow-lg shadow-navy-900/5"
       }`}
       style={motion.style}
     >
@@ -34,7 +34,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
         <div className="w-14 shrink-0">
           <p
             aria-label={`Peringkat ${item.rank}`}
-            className={`font-mono font-semibold leading-none ${top ? "text-5xl text-azure-400" : "text-4xl text-navy-700"}`}
+            className={`font-mono font-semibold leading-none ${top ? "text-5xl text-azure-600" : "text-4xl text-navy-700"}`}
           >
             {item.rank}
           </p>
@@ -45,10 +45,10 @@ export default function RankingCard({ item, kotaAsal, motion }) {
               Peringkat teratas
             </Chip>
           )}
-          <h2 id={`rek-${item.id}`} className="font-display text-xl font-semibold leading-snug">
+          <h2 id={`rek-${item.id}`} className="text-xl font-semibold leading-snug text-navy-900">
             {item.namaPerusahaan}
           </h2>
-          <p className={`mt-0.5 text-sm ${top ? "text-navy-100" : "text-muted"}`}>{item.posisi}</p>
+          <p className="mt-0.5 text-sm text-muted">{item.posisi}</p>
         </div>
       </div>
 
@@ -56,7 +56,6 @@ export default function RankingCard({ item, kotaAsal, motion }) {
         label="Kesesuaian kompetensi"
         value={values.C1}
         countUp
-        onDark={top}
         className="mt-4"
       />
 
@@ -67,18 +66,18 @@ export default function RankingCard({ item, kotaAsal, motion }) {
           </Chip>
         </li>
         <li>
-          <Chip tone={top ? "ondark" : "outline"} icon={MapPin}>
+          <Chip tone="outline" icon={MapPin}>
             {shortLokasi(item.lokasi)}
           </Chip>
         </li>
         <li>
-          <Chip tone={top ? "ondark" : "outline"} icon={Route}>
+          <Chip tone="outline" icon={Route}>
             <span className="font-mono">{formatNumber(values.C4, 0)} km</span>
             {kotaAsal && <span className="font-normal"> dari {kotaAsal}</span>}
           </Chip>
         </li>
         <li>
-          <Chip tone={top ? "ondark" : "outline"} icon={Wallet}>
+          <Chip tone="outline" icon={Wallet}>
             {flags.c5Imputasi && <span aria-hidden="true">≈ </span>}
             <span className="font-mono">{benefit}</span>
             {flags.c5Imputasi && <span className="font-normal"> · perkiraan</span>}
@@ -88,13 +87,13 @@ export default function RankingCard({ item, kotaAsal, motion }) {
 
       <div className="mt-3">
         {gaps.length === 0 ? (
-          <p className={`flex items-center gap-1.5 text-sm font-medium ${top ? "text-navy-100" : "text-navy-800"}`}>
+          <p className="flex items-center gap-1.5 text-sm font-medium text-navy-800">
             <Check aria-hidden="true" size={16} strokeWidth={3} />
             Semua syarat kompetensinya sudah terpenuhi
           </p>
         ) : (
           <>
-            <p className={`mb-1.5 text-sm ${top ? "text-navy-200" : "text-muted"}`}>Perlu ditingkatkan</p>
+            <p className="mb-1.5 text-sm text-muted">Perlu ditingkatkan</p>
             <ul className="flex flex-wrap gap-1.5">
               {shownGaps.map((gap) => (
                 <li key={gap.id}>
@@ -110,7 +109,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
               ))}
               {gaps.length > MAX_GAPS_SHOWN && (
                 <li>
-                  <Chip tone={top ? "ondark" : "neutral"}>+{gaps.length - MAX_GAPS_SHOWN} lagi</Chip>
+                  <Chip tone="neutral">+{gaps.length - MAX_GAPS_SHOWN} lagi</Chip>
                 </li>
               )}
             </ul>
@@ -120,7 +119,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
 
       <Button
         to={`/mahasiswa/rekomendasi/${item.id}`}
-        variant={top ? "light" : "outline"}
+        variant={top ? "primary" : "outline"}
         className="mt-4 w-full md:w-auto"
       >
         Lihat detail

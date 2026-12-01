@@ -1,5 +1,5 @@
 import { BookmarkCheck, Check, ExternalLink, Info, Printer, RefreshCw, X } from "lucide-react";
-import { Button, Card, Chip, EmptyState, RelativeTime, ScoreBar, Skeleton, Divider } from "../../components/ui";
+import { Button, Card, Chip, EmptyState, RelativeTime, ScoreBar, Skeleton, PageHeader } from "../../components/ui";
 import { alasanCetakNonaktif } from "../../features/rekomendasi/alasanCetak";
 import RingkasanCetak from "../../features/rekomendasi/RingkasanCetak";
 import { usePilihan } from "../../features/rekomendasi/usePilihan";
@@ -34,8 +34,7 @@ export default function Pilihan() {
   return (
     <>
     <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8 print:hidden">
-      <header>
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Pilihanmu</h1>
+      <PageHeader judul="Pilihanmu">
         <div className="mt-2 text-base text-muted">
           {!loaded && load.status === "loading" && <Skeleton className="h-6 w-48" />}
           {loaded && pilihan && (
@@ -45,8 +44,7 @@ export default function Pilihan() {
           )}
           {loaded && !pilihan && "Tempat magang yang kamu simpan akan tampil di sini."}
         </div>
-        <Divider className="mt-4 text-navy-400" />
-      </header>
+      </PageHeader>
 
       <div className="mt-5 space-y-4">
         {load.status === "loading" && <PilihanSkeleton />}
@@ -83,7 +81,7 @@ export default function Pilihan() {
               <Chip tone="navy" icon={BookmarkCheck} className="mb-2">
                 Pilihanmu
               </Chip>
-              <h2 id="pilihan-nama" className="font-display text-2xl font-semibold leading-snug">
+              <h2 id="pilihan-nama" className="text-2xl font-semibold leading-snug text-navy-900">
                 {pilihan.namaPerusahaan}
               </h2>
               <p className="mt-0.5 text-base text-muted">{pilihan.posisi}</p>
