@@ -1,7 +1,7 @@
 {
   "meta": {
-    "sumber": "Dataset_Tempat_Magang_revisi.xlsx",
-    "dibuat": "2026-11-16",
+    "sumber": "Dataset_Tempat_Magang_revisi_3.xlsx",
+    "dibuat": "2026-12-01",
     "catatan": "Dihasilkan oleh tools/xlsx_to_json.py; jangan diedit manual."
   },
   "tempat": [
@@ -63,7 +63,7 @@
       "lat": -6.1588,
       "lon": 106.9056,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 4.6,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://dealls.com/loker/internship-back-end-golang-programmer~pt-qtera-mandiri",
@@ -79,7 +79,7 @@
       "lat": -6.1588,
       "lon": 106.9056,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 4.6,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://dealls.com/en/loker/internship-front-end-programmer-vuejs~pt-qtera-mandiri",
@@ -159,7 +159,7 @@
       "lat": -6.2886,
       "lon": 106.7179,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 4.0,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://dealls.com/loker/data-engineer-intern-4~sirclo",
@@ -175,7 +175,7 @@
       "lat": -6.9433,
       "lon": 107.6957,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 4.2,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://jobs.dicoding.com/gits-indonesia/software-engineer-mobile-internship-dc8711bc3b/11093",
@@ -239,7 +239,7 @@
       "lat": -6.1754,
       "lon": 106.8272,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 5.0,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://dealls.com/loker/it-support-intern~vidiodotcom",
@@ -255,7 +255,7 @@
       "lat": -6.2615,
       "lon": 106.8106,
       "benefitFinansial": null,
-      "reputasi": null,
+      "reputasi": 4.3,
       "statusAlternatif": "Dipakai",
       "alasanDikeluarkan": null,
       "sumberUrl": "https://jobs.dicoding.com/pt-mitra-solusi-telematika/internship-638c56f1fd/1490",
@@ -276,6 +276,406 @@
       "alasanDikeluarkan": "Lokasi tidak tercantum. Cari alamat kantor; bila ketemu ubah status menjadi Dipakai",
       "sumberUrl": "https://mail.dexza-inc.com/karir/magang-web-app-developer",
       "tanggalAkses": "2026-11-05"
+    },
+    {
+      "tempatId": "T18",
+      "namaPerusahaan": "PT Enseval Putera Megatrading Tbk",
+      "posisi": "Flutter Developer Intern",
+      "bidang": "Mobile Development",
+      "lokasi": "Jakarta Timur",
+      "modeKerja": "On-site",
+      "lat": -6.225,
+      "lon": 106.9004,
+      "benefitFinansial": null,
+      "reputasi": 4.5,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/flutter-developer-intern~ptenseval-putera-megatrading-tbk",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T19",
+      "namaPerusahaan": "PT Bank Digital BCA (BCA Digital)",
+      "posisi": "IT Quality Assurance Internship",
+      "bidang": "Software Testing (QA)",
+      "lokasi": "Jakarta Pusat",
+      "modeKerja": "Hybrid",
+      "lat": -6.1754,
+      "lon": 106.8272,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/it-quality-assurance-internship~pt-bank-digital-bca",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T20",
+      "namaPerusahaan": "PT ITSEC Asia Tbk",
+      "posisi": "Quality Assurance (Internship)",
+      "bidang": "Software Testing (QA)",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "On-site",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": 1.75,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/quality-assurance-internship~pt-itsec-asia-tbk",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T21",
+      "namaPerusahaan": "Durianpay",
+      "posisi": "QA Engineer Intern",
+      "bidang": "Software Testing (QA)",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "Hybrid",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/qa-engineer-intern-3~durianpay-1",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T22",
+      "namaPerusahaan": "BOSNET Distribution Indonesia",
+      "posisi": "UI/UX Designer Intern",
+      "bidang": "UI/UX Design",
+      "lokasi": "Jakarta Selatan (Tebet)",
+      "modeKerja": "On-site",
+      "lat": -6.2264,
+      "lon": 106.858,
+      "benefitFinansial": 3.25,
+      "reputasi": 4.6,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/uiux-designer-intern~bosnet-dis",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T23",
+      "namaPerusahaan": "Ukirama (PT Ukirama Solusi Indonesia)",
+      "posisi": "UI/UX Designer Intern (Paid)",
+      "bidang": "UI/UX Design",
+      "lokasi": "Jakarta (Sudirman)",
+      "modeKerja": "On-site",
+      "lat": -6.225,
+      "lon": 106.8087,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/uiux-intern-paid~ukirama",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T24",
+      "namaPerusahaan": "Evermos",
+      "posisi": "UX Designer Intern",
+      "bidang": "UI/UX Design",
+      "lokasi": "Kota Bandung",
+      "modeKerja": "On-site",
+      "lat": -6.9175,
+      "lon": 107.6191,
+      "benefitFinansial": null,
+      "reputasi": 4.3,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/ux-designer-intern~evermos",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T25",
+      "namaPerusahaan": "AISensum",
+      "posisi": "Data Analyst Intern (AI Science Team)",
+      "bidang": "Data Science",
+      "lokasi": "Bogor (kantor perusahaan Jakarta Selatan)",
+      "modeKerja": "Hybrid",
+      "lat": -6.595,
+      "lon": 106.8166,
+      "benefitFinansial": 3.0,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/data-analyst-intern-ai-science~aisensum",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T26",
+      "namaPerusahaan": "Sinar Mas Agribusiness and Food (PT SMART Tbk)",
+      "posisi": "Data Analyst Intern (Traceability & NDPE Verification)",
+      "bidang": "Data Science",
+      "lokasi": "Jakarta Pusat",
+      "modeKerja": "On-site",
+      "lat": -6.1754,
+      "lon": 106.8272,
+      "benefitFinansial": null,
+      "reputasi": 4.2,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/data-analyst-intern-traceability-and~pt-smart-tbk",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T27",
+      "namaPerusahaan": "MODENA",
+      "posisi": "IT Support Intern (Endpoint)",
+      "bidang": "IT Support",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "On-site",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": null,
+      "reputasi": 4.4,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/en/loker/it-support-intern-endpoint~modena",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T28",
+      "namaPerusahaan": "PT ITSEC Asia Tbk",
+      "posisi": "Mobile Engineer Intern (Android and iOS)",
+      "bidang": "Mobile Development",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "On-site",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": 1.75,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/en/loker/mobile-engineer-intern-android-and~pt-itsec-asia-tbk",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T29",
+      "namaPerusahaan": "PT Akasha Wira International Tbk",
+      "posisi": "IT Programmer Intern",
+      "bidang": "Mobile Development",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "On-site",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": null,
+      "reputasi": 3.8,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/en/loker/it-programmer-intern-1~pt-akasha-wira-international-tbk",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T30",
+      "namaPerusahaan": "PT Berca Hardayaperkasa",
+      "posisi": "Magang Network Engineer",
+      "bidang": "Jaringan Komputer",
+      "lokasi": "Jakarta Selatan",
+      "modeKerja": "Hybrid",
+      "lat": -6.2615,
+      "lon": 106.8106,
+      "benefitFinansial": null,
+      "reputasi": 4.0,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://kitalulus.com/lowongan/detail/magang-network-engineer-wo22",
+      "tanggalAkses": "2026-11-15"
+    },
+    {
+      "tempatId": "T31",
+      "namaPerusahaan": "BOSNET Distribution Indonesia",
+      "posisi": "IT Support Intern",
+      "bidang": "IT Support",
+      "lokasi": "Jakarta Selatan (Tebet)",
+      "modeKerja": "Tidak dinyatakan",
+      "lat": -6.2264,
+      "lon": 106.858,
+      "benefitFinansial": null,
+      "reputasi": 4.6,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://www.kalibrr.id/c/bosnet-distribution-indonesia/jobs/255836/it-support-intern",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T32",
+      "namaPerusahaan": "Dekoruma",
+      "posisi": "IT Support Internship",
+      "bidang": "IT Support",
+      "lokasi": "Jakarta Barat",
+      "modeKerja": "Tidak dinyatakan",
+      "lat": -6.1683,
+      "lon": 106.7589,
+      "benefitFinansial": null,
+      "reputasi": 3.6,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://www.kalibrr.com/id-ID/c/dekoruma/jobs/274257/it-support-internship-3",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T33",
+      "namaPerusahaan": "PT Ultra Sakti",
+      "posisi": "IT Support Intern",
+      "bidang": "IT Support",
+      "lokasi": "Jakarta Utara",
+      "modeKerja": "On-site",
+      "lat": -6.1384,
+      "lon": 106.863,
+      "benefitFinansial": null,
+      "reputasi": 4.7,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/it-support-intern-15~pt-ultra-sakti-1",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T34",
+      "namaPerusahaan": "PT Esensi Solusi Buana (ESB)",
+      "posisi": "IT Infrastructure Intern (ESB Academy)",
+      "bidang": "IT Support",
+      "lokasi": "Jakarta Utara",
+      "modeKerja": "On-site",
+      "lat": -6.1384,
+      "lon": 106.863,
+      "benefitFinansial": null,
+      "reputasi": 4.1,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/it-infrastructure-intern-esb-academy~esb",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T35",
+      "namaPerusahaan": "JALA",
+      "posisi": "Data Analyst Intern",
+      "bidang": "Data Science",
+      "lokasi": "Kabupaten Sleman (DI Yogyakarta)",
+      "modeKerja": "On-site",
+      "lat": -7.7161,
+      "lon": 110.3556,
+      "benefitFinansial": 1.225,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/data-analyst-intern-3~jala",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T36",
+      "namaPerusahaan": "AlloFresh",
+      "posisi": "Data Analyst Intern",
+      "bidang": "Data Science",
+      "lokasi": "Jakarta",
+      "modeKerja": "Hybrid",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/data-analyst-intern-4~allofresh",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T37",
+      "namaPerusahaan": "Dealls (YC W22)",
+      "posisi": "Frontend Engineer Intern",
+      "bidang": "Web Development",
+      "lokasi": "Kota Yogyakarta",
+      "modeKerja": "On-site",
+      "lat": -7.7956,
+      "lon": 110.3695,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/frontend-engineer-intern-5~dealls-yc-w22",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T38",
+      "namaPerusahaan": "Dealls (YC W22)",
+      "posisi": "Quality Assurance Intern",
+      "bidang": "Software Testing (QA)",
+      "lokasi": "Kota Yogyakarta",
+      "modeKerja": "On-site",
+      "lat": -7.7956,
+      "lon": 110.3695,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/quality-assurance-intern-1~dealls-yc-w22",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T39",
+      "namaPerusahaan": "PT Mega SuperFood Nusantara",
+      "posisi": "SQA Engineer Internship (Paid)",
+      "bidang": "Software Testing (QA)",
+      "lokasi": "Kota Surabaya",
+      "modeKerja": "On-site",
+      "lat": -7.2575,
+      "lon": 112.7521,
+      "benefitFinansial": 0.75,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://dealls.com/loker/sqa-engineer-internship-paid-internship~pt-mega-superfood-nusantara",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T40",
+      "namaPerusahaan": "Jobnation",
+      "posisi": "Unpaid Internship UI/UX Designer",
+      "bidang": "UI/UX Design",
+      "lokasi": "Kota Malang",
+      "modeKerja": "On-site",
+      "lat": -7.9666,
+      "lon": 112.6326,
+      "benefitFinansial": 0.0,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://kitalulus.com/lowongan/detail/unpaid-internship-uiux-designer-xkno",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T41",
+      "namaPerusahaan": "Ibunda.id",
+      "posisi": "UI/UX Designer Intern",
+      "bidang": "UI/UX Design",
+      "lokasi": "Kota Bandung",
+      "modeKerja": "Hybrid",
+      "lat": -6.9175,
+      "lon": 107.6191,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://career.ibunda.id/careers/uiux-designer-intern",
+      "tanggalAkses": "2026-11-29"
+    },
+    {
+      "tempatId": "T42",
+      "namaPerusahaan": "Propertree.id",
+      "posisi": "Mobile Developer Intern",
+      "bidang": "Mobile Development",
+      "lokasi": "Depok (Sukmajaya)",
+      "modeKerja": "On-site",
+      "lat": -6.3995,
+      "lon": 106.8366,
+      "benefitFinansial": null,
+      "reputasi": null,
+      "statusAlternatif": "Dipakai",
+      "alasanDikeluarkan": null,
+      "sumberUrl": "https://kitalulus.com/lowongan/detail/mobile-developer-intern-vqgu",
+      "tanggalAkses": "2026-11-29"
     }
   ],
   "kebutuhan": [
@@ -824,6 +1224,664 @@
       "kompetensiId": "K03",
       "levelMinimum": 3,
       "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB079",
+      "tempatId": "T18",
+      "kompetensiId": "K09",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB080",
+      "tempatId": "T18",
+      "kompetensiId": "K02",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB081",
+      "tempatId": "T18",
+      "kompetensiId": "K04",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB082",
+      "tempatId": "T18",
+      "kompetensiId": "K05",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB083",
+      "tempatId": "T18",
+      "kompetensiId": "K20",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB084",
+      "tempatId": "T18",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB085",
+      "tempatId": "T18",
+      "kompetensiId": "K12",
+      "levelMinimum": 3,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB086",
+      "tempatId": "T19",
+      "kompetensiId": "K11",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB087",
+      "tempatId": "T19",
+      "kompetensiId": "K21",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB088",
+      "tempatId": "T19",
+      "kompetensiId": "K01",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB089",
+      "tempatId": "T19",
+      "kompetensiId": "K05",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB090",
+      "tempatId": "T19",
+      "kompetensiId": "K19",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB091",
+      "tempatId": "T20",
+      "kompetensiId": "K11",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB092",
+      "tempatId": "T20",
+      "kompetensiId": "K20",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB093",
+      "tempatId": "T20",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB094",
+      "tempatId": "T21",
+      "kompetensiId": "K21",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB095",
+      "tempatId": "T21",
+      "kompetensiId": "K02",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB096",
+      "tempatId": "T21",
+      "kompetensiId": "K04",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB097",
+      "tempatId": "T21",
+      "kompetensiId": "K05",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB098",
+      "tempatId": "T21",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB099",
+      "tempatId": "T21",
+      "kompetensiId": "K11",
+      "levelMinimum": 3,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB100",
+      "tempatId": "T21",
+      "kompetensiId": "K07",
+      "levelMinimum": 3,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB101",
+      "tempatId": "T21",
+      "kompetensiId": "K01",
+      "levelMinimum": 1,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB102",
+      "tempatId": "T22",
+      "kompetensiId": "K12",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB103",
+      "tempatId": "T22",
+      "kompetensiId": "K18",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB104",
+      "tempatId": "T22",
+      "kompetensiId": "K19",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB105",
+      "tempatId": "T23",
+      "kompetensiId": "K02",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB106",
+      "tempatId": "T23",
+      "kompetensiId": "K12",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB107",
+      "tempatId": "T23",
+      "kompetensiId": "K18",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB108",
+      "tempatId": "T24",
+      "kompetensiId": "K12",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB109",
+      "tempatId": "T24",
+      "kompetensiId": "K18",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB110",
+      "tempatId": "T25",
+      "kompetensiId": "K05",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB111",
+      "tempatId": "T25",
+      "kompetensiId": "K06",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB112",
+      "tempatId": "T25",
+      "kompetensiId": "K10",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB113",
+      "tempatId": "T25",
+      "kompetensiId": "K17",
+      "levelMinimum": 2,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB114",
+      "tempatId": "T25",
+      "kompetensiId": "K07",
+      "levelMinimum": 1,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB115",
+      "tempatId": "T26",
+      "kompetensiId": "K06",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB116",
+      "tempatId": "T26",
+      "kompetensiId": "K05",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB117",
+      "tempatId": "T26",
+      "kompetensiId": "K10",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB118",
+      "tempatId": "T26",
+      "kompetensiId": "K20",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB119",
+      "tempatId": "T27",
+      "kompetensiId": "K14",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB120",
+      "tempatId": "T27",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB121",
+      "tempatId": "T27",
+      "kompetensiId": "K19",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB122",
+      "tempatId": "T27",
+      "kompetensiId": "K13",
+      "levelMinimum": 1,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB123",
+      "tempatId": "T28",
+      "kompetensiId": "K09",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB124",
+      "tempatId": "T29",
+      "kompetensiId": "K01",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB125",
+      "tempatId": "T29",
+      "kompetensiId": "K09",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB126",
+      "tempatId": "T29",
+      "kompetensiId": "K04",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB127",
+      "tempatId": "T29",
+      "kompetensiId": "K07",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB128",
+      "tempatId": "T30",
+      "kompetensiId": "K13",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB129",
+      "tempatId": "T31",
+      "kompetensiId": "K05",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB130",
+      "tempatId": "T31",
+      "kompetensiId": "K14",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB131",
+      "tempatId": "T31",
+      "kompetensiId": "K13",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB132",
+      "tempatId": "T31",
+      "kompetensiId": "K20",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB133",
+      "tempatId": "T31",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB134",
+      "tempatId": "T32",
+      "kompetensiId": "K14",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB135",
+      "tempatId": "T32",
+      "kompetensiId": "K13",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB136",
+      "tempatId": "T32",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB137",
+      "tempatId": "T33",
+      "kompetensiId": "K14",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB138",
+      "tempatId": "T33",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB139",
+      "tempatId": "T33",
+      "kompetensiId": "K20",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB140",
+      "tempatId": "T34",
+      "kompetensiId": "K14",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB141",
+      "tempatId": "T34",
+      "kompetensiId": "K13",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB142",
+      "tempatId": "T34",
+      "kompetensiId": "K18",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB143",
+      "tempatId": "T35",
+      "kompetensiId": "K10",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB144",
+      "tempatId": "T35",
+      "kompetensiId": "K05",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB145",
+      "tempatId": "T35",
+      "kompetensiId": "K06",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB146",
+      "tempatId": "T35",
+      "kompetensiId": "K17",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB147",
+      "tempatId": "T35",
+      "kompetensiId": "K08",
+      "levelMinimum": 3,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB148",
+      "tempatId": "T36",
+      "kompetensiId": "K05",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB149",
+      "tempatId": "T36",
+      "kompetensiId": "K10",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB150",
+      "tempatId": "T36",
+      "kompetensiId": "K20",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB151",
+      "tempatId": "T36",
+      "kompetensiId": "K18",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB152",
+      "tempatId": "T36",
+      "kompetensiId": "K06",
+      "levelMinimum": 1,
+      "jenis": "opsional"
+    },
+    {
+      "kebutuhanId": "KB153",
+      "tempatId": "T37",
+      "kompetensiId": "K02",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB154",
+      "tempatId": "T37",
+      "kompetensiId": "K03",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB155",
+      "tempatId": "T37",
+      "kompetensiId": "K04",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB156",
+      "tempatId": "T37",
+      "kompetensiId": "K07",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB157",
+      "tempatId": "T37",
+      "kompetensiId": "K11",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB158",
+      "tempatId": "T37",
+      "kompetensiId": "K20",
+      "levelMinimum": 1,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB159",
+      "tempatId": "T37",
+      "kompetensiId": "K19",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB160",
+      "tempatId": "T38",
+      "kompetensiId": "K11",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB161",
+      "tempatId": "T38",
+      "kompetensiId": "K10",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB162",
+      "tempatId": "T38",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB163",
+      "tempatId": "T38",
+      "kompetensiId": "K20",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB164",
+      "tempatId": "T39",
+      "kompetensiId": "K21",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB165",
+      "tempatId": "T39",
+      "kompetensiId": "K11",
+      "levelMinimum": 3,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB166",
+      "tempatId": "T40",
+      "kompetensiId": "K12",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB167",
+      "tempatId": "T40",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB168",
+      "tempatId": "T40",
+      "kompetensiId": "K19",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB169",
+      "tempatId": "T41",
+      "kompetensiId": "K12",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB170",
+      "tempatId": "T41",
+      "kompetensiId": "K18",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB171",
+      "tempatId": "T41",
+      "kompetensiId": "K19",
+      "levelMinimum": 2,
+      "jenis": "wajib"
+    },
+    {
+      "kebutuhanId": "KB172",
+      "tempatId": "T42",
+      "kompetensiId": "K09",
+      "levelMinimum": 3,
+      "jenis": "wajib"
     }
   ],
   "kompetensi": [

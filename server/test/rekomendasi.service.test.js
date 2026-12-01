@@ -124,13 +124,13 @@ test('hitungRekomendasi: the result equals the engine run on dataset.json (datab
       skorPengalamanSertifikasi: 4, kompetensi: profilContoh.kompetensi },
     dataset
   );
-  assert.equal(hasil.ranking.length, 15);
+  assert.equal(hasil.ranking.length, 40);
   assert.deepEqual(hasil.ranking.map((r) => [r.id, r.rank]), langsung.ranking.map((r) => [r.id, r.rank]));
   for (const [i, r] of hasil.ranking.entries()) {
     assert.ok(Math.abs(r.ci - langsung.ranking[i].ci) < 1e-12);
     assert.ok(Math.abs(r.values.C1 - langsung.ranking[i].values.C1) < 1e-12);
   }
-  assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T05', 'T01', 'T04']);
+  assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T37', 'T05', 'T01']); // 42-tempat dataset (revisi_3)
 });
 
 test('hitungRekomendasi: the response follows the client contract (client/src/api/rekomendasi.js)', async () => {
@@ -161,7 +161,10 @@ test('hitungRekomendasi: the response follows the client contract (client/src/ap
   const k01 = hasil.ranking.flatMap((r) => r.cga.perElement).find((e) => e.id === 'K01');
   assert.equal(k01.nama, 'Dasar Pemrograman');
   assert.ok(top.sumberUrl.startsWith('http'));
-  assert.equal(top.flags.c6Imputasi, true);
+  // C6 is an estimate exactly when the lowongan has no reputasi in the data (17 of 40 have one)
+  for (const r of hasil.ranking) {
+    assert.equal(r.flags.c6Imputasi, dataset.tempat.find((t) => t.tempatId === r.id).reputasi === null, r.id);
+  }
 
   // excluded lowongan carry a name and posisi for the client
   assert.deepEqual(hasil.excluded.map((e) => e.tempatId).sort(), ['T02', 'T17']);
@@ -170,7 +173,7 @@ test('hitungRekomendasi: the response follows the client contract (client/src/ap
   // warnings are for the developer: the C7 placeholder and the unused NCF/NSF + pemetaan_bidang are stated
   assert.ok(hasil.warnings.some((w) => w.startsWith('C7')));
   assert.ok(hasil.warnings.some((w) => w.includes('pemetaan_bidang')));
-  assert.ok(hasil.steps.decisionMatrix.length === 15);
+  assert.ok(hasil.steps.decisionMatrix.length === 40);
 });
 
 test('hitungRekomendasi: persists every ranked lowongan in one call, mapped to primary keys', async () => {
@@ -183,8 +186,8 @@ test('hitungRekomendasi: persists every ranked lowongan in one call, mapped to p
   assert.equal(items.length, hasil.ranking.length);
 
   const first = items[0];
-  const idT05 = tempatRows.find((t) => t.kode_tempat === 'T05').tempat_id;
-  assert.equal(first.tempatId, idT05);
+  const idPertama = tempatRows.find((t) => t.kode_tempat === hasil.ranking[0].id).tempat_id;
+  assert.equal(first.tempatId, idPertama);
   assert.equal(first.ranking, 1);
   assert.equal(first.compatibilityScore, hasil.ranking[0].values.C1);
   assert.equal(first.nilaiPreferensi, hasil.ranking[0].ci);
@@ -223,7 +226,7 @@ test('hitungRekomendasi: an unanswered kompetensi does not block; it counts as l
   const { service, repository } = buatService({ findMahasiswa: async () => sebagian });
   const hasil = await service.hitungRekomendasi(1);
 
-  assert.equal(hasil.ranking.length, 15);
+  assert.equal(hasil.ranking.length, 40);
   assert.equal(repository.calls.simpanHasil.length, 1); // it was calculated and stored
   const el = hasil.ranking.flatMap((r) => r.cga.perElement).find((e) => e.id === 'K05');
   assert.equal(el.levelMahasiswa, 0);
@@ -256,7 +259,7 @@ test('hitungRekomendasi: 422 with the excluded list when no lowongan can be rank
   const { service, repository } = buatService({ findTempatDenganKebutuhan: async () => semuaDikeluarkan });
   await assert.rejects(
     () => service.hitungRekomendasi(1),
-    (e) => e.status === 422 && e.details.excluded.length === 17
+    (e) => e.status === 422 && e.details.excluded.length === 42
   );
   assert.equal(repository.calls.simpanHasil.length, 0);
 });

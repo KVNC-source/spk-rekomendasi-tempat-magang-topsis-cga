@@ -224,7 +224,8 @@ test('the summary changes nothing: C1, Ci and the order are exactly what the eng
     assert.equal(r.ci, langsung.ranking[i].ci);
     assert.deepEqual(r.kesenjangan, langsung.ranking[i].kesenjangan);
   }
-  assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T05', 'T01', 'T04']);
+  // reference order for the CONTOH profile on the 42-tempat dataset (revisi_3)
+  assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T37', 'T05', 'T01']);
 });
 
 test('GET /api/rekomendasi/terakhir over HTTP returns the summary too', async () => {

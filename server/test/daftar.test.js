@@ -384,8 +384,9 @@ test('a new account can fill its profile and get recommendations straight away',
     const hitung = await sendJson('POST', `${base}/api/rekomendasi`, {}, cookie);
     assert.equal(hitung.status, 200);
     const hasil = await hitung.json();
-    assert.equal(hasil.ranking.length, 15);
-    assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T05', 'T01', 'T04']);
+    assert.equal(hasil.ranking.length, 40);
+    // reference order for the CONTOH answers on the 42-tempat dataset (revisi_3)
+    assert.deepEqual(hasil.ranking.slice(0, 3).map((r) => r.id), ['T37', 'T05', 'T01']);
     assert.equal(hasil.basi, false);
 
     const terakhir = await fetch(`${base}/api/rekomendasi/terakhir`, { headers: cookie });

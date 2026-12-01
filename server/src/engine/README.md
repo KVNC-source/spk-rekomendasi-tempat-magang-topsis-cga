@@ -21,9 +21,9 @@ npm run demo      # ranking untuk dua profil contoh
 | `src/topsis.js` | File-mu, dengan 1 perubahan (lihat di bawah) |
 | `src/matrix.js` | Baru: filter alternatif, C1–C7, haversine, imputasi C5/C6, `recommend()` |
 | `src/config.js` | Baru: tabel C2, nilai cadangan C5/C6, pola remote. Keputusan penelitian diubah di sini saja |
-| `data/dataset.json` | Hasil konversi `Dataset_Tempat_Magang_revisi.xlsx` |
+| `data/dataset.json` | Hasil konversi `Dataset_Tempat_Magang_revisi_3.xlsx`: 42 tempat (40 Dipakai), 172 kebutuhan |
 | `data/profil_contoh.json` | Dua profil CONTOH untuk mencoba. Bukan data responden |
-| `tools/xlsx_to_json.py` | Mengubah workbook ke `dataset.json` setelah dataset diperbarui |
+| `tools/xlsx_to_json.py` | Memeriksa workbook lalu mengubahnya ke `dataset.json` (tesnya: `tools/test_xlsx_to_json.py`) |
 | `test/engine.test.js` | Tes |
 | `scripts/demo.js` | Mencetak tabel ranking |
 
@@ -60,15 +60,25 @@ Setelah mengedit workbook, buka dan simpan sekali di Excel supaya rumusnya terhi
 
 ```
 pip install openpyxl
-python tools/xlsx_to_json.py path/ke/Dataset_Tempat_Magang_revisi.xlsx data/dataset.json
+python tools/xlsx_to_json.py path/ke/Dataset_Tempat_Magang.xlsx data/dataset.json
+python -m unittest discover -s tools
 npm test
 ```
+
+Konverter memeriksa workbook dulu (level 1–4, jenis, rujukan, pasangan ganda, kompetensi wajib,
+koordinat Indonesia untuk tempat Dipakai, bidang, reputasi 1–5 satu desimal, benefit tiga desimal,
+kutipan asli). Kalau ada masalah, semuanya dicantumkan dengan nomor baris dan id, dan `dataset.json`
+tidak ditulis. Workbook tidak pernah di-commit: sheet `profil_uji` berisi data responden.
+
+Untuk memasukkan `dataset.json` ke database (dari folder `server`): `npm run impor-dataset` untuk
+melihat perubahannya, lalu `npm run impor-dataset -- --ya` untuk menulisnya.
 
 ## Hal yang masih terbuka
 
 - **Tabel C2 (`config.js`) masih PROVISIONAL**: serumpun = 50 dan daftar pasangannya
   menunggu persetujuan dosen pembimbing atau Koorprodi.
-- **C6 belum ada datanya**: semua alternatif bernilai 3, jadi C6 belum berpengaruh.
+- **C6 (reputasi)** terisi untuk 17 dari 40 alternatif (3,6 sampai 5,0); sisanya memakai median
+  (4,3) dan ditandai perkiraan. C5 terisi untuk 9 dari 40 dan diperlakukan sama.
 - **C3 dan C7** bernilai sama untuk semua lowongan dalam satu perhitungan, jadi tidak
   berpengaruh pada urutan (peringatan muncul setiap kali). Keputusan masih terbuka.
 - **Bobot** masih bobot literatur Tabel 2.5, sampai Tabel 3.2 diisi pakar.

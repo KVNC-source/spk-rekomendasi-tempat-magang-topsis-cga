@@ -97,17 +97,18 @@ test('Imputation: median over Dipakai only; no data falls back to a constant', (
 });
 
 // ---------- dataset ----------
-test('Dataset: T02 (remote) and T17 (no location) are excluded, 15 remain', () => {
+test('Dataset: T02 (remote) and T17 (no location) are excluded, 40 remain', () => {
   const { eligible, excluded } = filterAlternatives(dataset);
-  assert.equal(eligible.length, 15);
+  assert.equal(dataset.tempat.length, 42);
+  assert.equal(eligible.length, 40);
   assert.deepEqual(excluded.map((e) => e.tempatId).sort(), ['T02', 'T17']);
 });
 
 test('End to end: every example profile gets a full, valid ranking', () => {
   for (const p of contoh) {
     const out = recommend(p, dataset);
-    assert.equal(out.ranking.length, 15);
-    assert.deepEqual(out.ranking.map((r) => r.rank), [...Array(15)].map((_, i) => i + 1));
+    assert.equal(out.ranking.length, 40);
+    assert.deepEqual(out.ranking.map((r) => r.rank), [...Array(40)].map((_, i) => i + 1));
     for (const r of out.ranking) {
       assert.ok(r.ci >= 0 && r.ci <= 1);
       assert.ok(r.values.C1 >= 44.4 - 1e-9 && r.values.C1 <= 100 + 1e-9); // C1 range is 44.4-100%

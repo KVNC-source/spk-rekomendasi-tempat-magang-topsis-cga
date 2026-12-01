@@ -171,7 +171,7 @@ test('kriteria: the weights the Administrator saves are the ones the NEXT recomm
 test('tempat: a valid new tempat gets the next code and its kebutuhan, stored together', async () => {
   const { service, repository } = buat();
   const hasil = await service.buatTempat(tempatBaru());
-  assert.equal(hasil.kode_tempat, 'T18');
+  assert.equal(hasil.kode_tempat, 'T43');
   assert.equal(hasil.status_alternatif, 'Dipakai');
   assert.deepEqual(hasil.kebutuhan.map((k) => [k.kompetensi, k.level_minimum, k.wajib]), [['K01', 2, true]]);
   assert.equal(hasil.jumlah_wajib, 1);
@@ -239,9 +239,9 @@ test('tempat: one that appears in results or choices cannot be deleted (409); a 
 test('tempat: the list is ordered by code and carries the counts the page needs', async () => {
   const { service } = buat();
   const daftar = await service.daftarTempat();
-  assert.equal(daftar.length, 17);
+  assert.equal(daftar.length, 42);
   assert.equal(daftar[0].kode_tempat, 'T01');
-  assert.equal(daftar[16].kode_tempat, 'T17');
+  assert.equal(daftar[41].kode_tempat, 'T42');
   assert.ok(daftar.every((t) => typeof t.jumlah_wajib === 'number' && typeof t.bisa_dihapus === 'boolean'));
 });
 
@@ -292,7 +292,7 @@ test('referensi: the lists the forms need', async () => {
   const ref = await service.referensi();
   assert.deepEqual(ref.bidang, BIDANG);
   assert.deepEqual(ref.status_alternatif, ['Dipakai', 'Dikeluarkan']);
-  assert.equal(ref.saran_kode_tempat, 'T18');
+  assert.equal(ref.saran_kode_tempat, 'T43');
   assert.equal(ref.saran_kode_kompetensi, 'K22');
   assert.equal(ref.kompetensi.length, 21);
   assert.deepEqual(ref.batas_koordinat, { latMin: -11.5, latMax: 6.5, lonMin: 94.5, lonMax: 141.5 });
