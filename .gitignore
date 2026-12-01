@@ -3,3 +3,5 @@
 *.xlsx
 # Excel's lock file while a workbook is open (also matched by the line above; listed on purpose)
 ~$*.xlsx
+# Raw source material (workbooks, exports) kept next to the repository, never in it
+data-mentah/
