@@ -15,7 +15,8 @@
     "seed": "node prisma/seed.js",
     "prisma:generate": "prisma generate",
     "reset-password": "node scripts/reset-password.js",
-    "hapus-akun": "node scripts/hapus-akun.js"
+    "hapus-akun": "node scripts/hapus-akun.js",
+    "impor-dataset": "node scripts/impor-dataset.js"
   },
   "keywords": [],
   "author": "",
