@@ -58,6 +58,8 @@
   --color-ink: #0d1b2e;
   --color-muted: #475569;
   --color-canvas: #f3f6fb;
+  /* Warm off-white for the landing page only (ink 16:1, muted 7.1:1 on it). */
+  --color-paper: #faf8f5;
   --color-surface: #ffffff;
   --color-line: #d0d8e5;
   --color-line-strong: #6f7b91;
