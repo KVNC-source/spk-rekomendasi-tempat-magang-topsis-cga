@@ -7,7 +7,8 @@ const base =
 const variants = {
   // Azure is reserved for the main action on a screen.
   primary: "bg-azure-600 text-white hover:bg-azure-700 active:bg-azure-700",
-  secondary: "bg-navy-700 text-white hover:bg-navy-800 active:bg-navy-800",
+  // Secondary actions are outlined in navy, as on the landing page (blue fill is only for the main one).
+  secondary: "border-2 border-navy-700 bg-surface text-navy-800 hover:bg-navy-50 active:bg-navy-100",
   outline: "border-2 border-navy-700 bg-transparent text-navy-800 hover:bg-navy-50 active:bg-navy-100",
   ghost: "text-navy-800 hover:bg-navy-100 active:bg-navy-200",
   light: "bg-mist-100 text-navy-900 hover:bg-mist-200 active:bg-mist-300",

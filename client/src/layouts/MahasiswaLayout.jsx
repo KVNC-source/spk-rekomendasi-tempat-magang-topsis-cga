@@ -26,12 +26,12 @@ function Avatar({ nama, className = "" }) {
 function Sidebar() {
   const { user } = useAuth();
   return (
-    <aside className="on-dark sticky top-0 hidden h-dvh flex-col bg-navy-900 p-5 text-mist-100 lg:flex print:hidden">
-      <div className="flex items-center gap-3 px-1 pb-8 pt-1">
-        <BrandMark className="size-10" />
+    <aside className="sticky top-0 hidden h-dvh flex-col border-r border-mist-200 bg-surface p-5 lg:flex print:hidden">
+      <div className="flex items-center gap-2.5 px-1 pb-8 pt-1">
+        <BrandMark className="size-9" />
         <div className="leading-tight">
-          <p className="font-display text-xl font-semibold">SPK Magang</p>
-          <p className="text-xs text-navy-200">Teknik Informatika · Unsrat</p>
+          <p className="text-lg font-semibold text-navy-900">SPK Magang</p>
+          <p className="text-xs text-muted">Teknik Informatika · Unsrat</p>
         </div>
       </div>
 
@@ -44,8 +44,8 @@ function Sidebar() {
             className={({ isActive }) =>
               `press flex min-h-12 items-center gap-3 rounded-ctl px-4 text-base font-semibold ${
                 isActive
-                  ? "bg-mist-100 text-navy-950 shadow-[inset_4px_0_0_var(--color-azure-500)]"
-                  : "text-navy-100 hover:bg-navy-800"
+                  ? "bg-navy-50 text-navy-900 shadow-[inset_4px_0_0_var(--color-azure-500)]"
+                  : "text-muted hover:bg-mist-100 hover:text-ink"
               }`
             }
           >
@@ -56,11 +56,11 @@ function Sidebar() {
       </nav>
 
       <div className="mt-auto space-y-2">
-        <div className="flex items-center gap-3 rounded-ctl bg-navy-800 p-3">
+        <div className="flex items-center gap-3 rounded-card bg-canvas p-3">
           <Avatar nama={user.nama} />
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-sm font-semibold">{user.nama}</p>
-            {user.nim && <p className="font-mono text-xs text-navy-200">{user.nim}</p>}
+            <p className="truncate text-sm font-semibold text-ink">{user.nama}</p>
+            {user.nim && <p className="font-mono text-xs text-muted">{user.nim}</p>}
           </div>
         </div>
         <KeluarButton />
@@ -72,10 +72,10 @@ function Sidebar() {
 function TopBar() {
   const { user } = useAuth();
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-canvas px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] lg:hidden print:hidden">
+    <header className="sticky top-0 z-20 flex items-center justify-between border-b border-mist-200 bg-canvas px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] lg:hidden print:hidden">
       <div className="flex items-center gap-2.5">
         <BrandMark className="size-9" />
-        <span className="font-display text-lg font-semibold text-navy-900">SPK Magang</span>
+        <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
       </div>
       <span className="flex items-center gap-1">
         <span className="sr-only">
@@ -93,7 +93,7 @@ function TabBar() {
   return (
     <nav
       aria-label="Menu mahasiswa"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-mist-50 pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-mist-200 bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
     >
       <ul className="flex">
         {NAV.map(({ to, label, icon: Icon, end }) => (
@@ -111,7 +111,7 @@ function TabBar() {
                 <>
                   <span
                     className={`grid h-7 w-14 place-items-center rounded-full transition-colors duration-fast ${
-                      isActive ? "bg-navy-700 text-white" : ""
+                      isActive ? "bg-azure-100 text-navy-900" : ""
                     }`}
                   >
                     <Icon aria-hidden="true" size={20} strokeWidth={isActive ? 2.25 : 1.9} />

@@ -4,8 +4,9 @@
 // orders same-property utilities alphabetically, so a `bg-coral-50` passed in
 // `className` would lose to the tone's `bg-surface` and the card would stay white.
 const tones = {
-  plain: "border border-line bg-surface",
-  quiet: "bg-mist-200/60",
+  // white on the warm ground, a hairline and a faint navy shadow (as on the landing page)
+  plain: "border border-mist-200 bg-surface shadow-lg shadow-navy-900/5 print:shadow-none",
+  quiet: "bg-navy-50",
   alert: "border border-coral-300 bg-coral-50",
 };
 

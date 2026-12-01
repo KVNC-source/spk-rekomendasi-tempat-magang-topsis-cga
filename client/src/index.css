@@ -13,7 +13,8 @@
  * Type: IBM Plex Sans (text and headings, headings at semibold) and IBM Plex Mono
  * (numbers). Scale (Tailwind defaults, nothing off-scale): xs 12 · sm 14 · base 16 ·
  * lg 18 · xl 20 · 2xl 24 · 3xl 30 · 4xl 36.
- * Spacing: multiples of 4px. Radii: three sizes only — tile 6, ctl 8, card 12.
+ * Spacing: multiples of 4px. Radii: tile 6, ctl 8 (buttons, inputs), card 16 (content cards),
+ * panel 24 (large soft panels). Ground: warm off-white (canvas = paper), cards white.
  */
 @theme {
   /* Navy (primary) */
@@ -57,7 +58,7 @@
   /* Semantic */
   --color-ink: #0d1b2e;
   --color-muted: #475569;
-  --color-canvas: #f3f6fb;
+  --color-canvas: #faf8f5;
   /* Warm off-white for the landing page only (ink 16:1, muted 7.1:1 on it). */
   --color-paper: #faf8f5;
   --color-surface: #ffffff;
@@ -70,10 +71,11 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Radii: small tiles, controls, cards. Nothing else. */
+  /* Radii: small tiles, controls, cards, large panels. Nothing else. */
   --radius-tile: 0.375rem;
   --radius-ctl: 0.5rem;
-  --radius-card: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
 
   /* Easing: ease-out for things entering, ease-in for things leaving. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
