@@ -3,7 +3,7 @@ import { ArrowLeft, CircleAlert, ServerOff } from "lucide-react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useMock } from "../api/profil";
 import { ApiError } from "../api/http";
-import { BrandMark, Button, Card, Divider, EmptyState, SelectField, TextField } from "../components/ui";
+import { BrandMark, Button, Card, EmptyState, SelectField, TextField } from "../components/ui";
 import { homeFor, TUJUAN_SETELAH_DAFTAR, useAuth } from "../features/auth/useAuth";
 import { TEKS_PERSETUJUAN, URUTAN_FIELD, pilihanAngkatan, validasiFormDaftar } from "../features/auth/validasiDaftar";
 
@@ -75,21 +75,21 @@ export default function Daftar() {
   return (
     <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8">
       <div className="w-full max-w-md">
-        <div className="mb-6 flex items-center gap-3">
-          <BrandMark className="size-12" />
-          <div className="leading-tight">
-            <p className="font-display text-xl font-semibold text-navy-900">SPK Magang</p>
-            <p className="text-xs text-muted">Teknik Informatika · Unsrat</p>
-          </div>
-        </div>
+        <Link to="/" className="mx-auto mb-6 flex min-h-11 w-fit items-center gap-2.5 rounded-ctl">
+          <BrandMark className="size-10" />
+          <span className="leading-tight">
+            <span className="block text-lg font-semibold text-navy-900">SPK Magang</span>
+            <span className="block text-xs text-muted">Teknik Informatika · Unsrat</span>
+          </span>
+        </Link>
 
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Daftar</h1>
+        <Card className="p-6 md:p-8">
+        <h1 className="text-3xl font-semibold leading-tight tracking-tight text-navy-900 lg:text-4xl">Daftar</h1>
         <p className="mt-2 text-base text-muted">Buat akun mahasiswa untuk mencoba SPK Magang.</p>
-        <Divider className="mt-4 text-navy-400" />
 
         {useMock ? (
           <EmptyState
-            className="mt-5"
+            className="mt-6"
             icon={ServerOff}
             title="Pendaftaran butuh server"
             description="Akun baru dibuat di server, bukan di data contoh. Jalankan server, lalu matikan mode contoh dengan mengisi VITE_USE_MOCK=false dan VITE_API_URL di client/.env.local."
@@ -100,8 +100,7 @@ export default function Daftar() {
             }
           />
         ) : (
-          <Card className="mt-5">
-            <form noValidate onSubmit={handleSubmit} className="space-y-4" aria-describedby={error ? "daftar-error" : undefined}>
+            <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4" aria-describedby={error ? "daftar-error" : undefined}>
               {error && (
                 <div
                   id="daftar-error"
@@ -219,19 +218,21 @@ export default function Daftar() {
                 Daftar
               </Button>
             </form>
-          </Card>
         )}
+        </Card>
 
-        <p className="mt-4 text-base text-ink">
-          Sudah punya akun?{" "}
-          <Link to="/masuk" className="font-semibold text-navy-800 underline underline-offset-4">
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-1.5 text-base text-ink">
+          Sudah punya akun?
+          <Link to="/masuk" className="inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4">
             Masuk
           </Link>
         </p>
 
-        <Button to="/" variant="ghost" icon={ArrowLeft} className="-ml-3 mt-2">
-          Kembali ke halaman awal
-        </Button>
+        <div className="mt-1 flex justify-center">
+          <Button to="/" variant="ghost" icon={ArrowLeft}>
+            Kembali ke halaman awal
+          </Button>
+        </div>
       </div>
     </div>
   );

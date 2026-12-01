@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, CircleAlert } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { BrandMark, Button, Card, TextField, Divider } from "../components/ui";
+import { BrandMark, Button, Card, TextField } from "../components/ui";
 import { homeFor, insideArea, useAuth } from "../features/auth/useAuth";
 
 /** Where to go after login: the page the visitor was sent away from, if their role may use it. */
@@ -55,20 +55,18 @@ export default function Masuk() {
   return (
     <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8">
       <div className="w-full max-w-md">
-        <div className="mb-6 flex items-center gap-3">
-          <BrandMark className="size-12" />
-          <div className="leading-tight">
-            <p className="font-display text-xl font-semibold text-navy-900">SPK Magang</p>
-            <p className="text-xs text-muted">Teknik Informatika · Unsrat</p>
-          </div>
-        </div>
+        <Link to="/" className="mx-auto mb-6 flex min-h-11 w-fit items-center gap-2.5 rounded-ctl">
+          <BrandMark className="size-10" />
+          <span className="leading-tight">
+            <span className="block text-lg font-semibold text-navy-900">SPK Magang</span>
+            <span className="block text-xs text-muted">Teknik Informatika · Unsrat</span>
+          </span>
+        </Link>
 
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Masuk</h1>
-        <p className="mt-2 text-base text-muted">Pakai email dan kata sandi akunmu.</p>
-        <Divider className="mt-4 text-navy-400" />
-
-        <Card className="mt-5">
-          <form noValidate onSubmit={handleSubmit} className="space-y-4" aria-describedby={error ? "masuk-error" : undefined}>
+        <Card className="p-6 md:p-8">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-navy-900 lg:text-4xl">Masuk</h1>
+          <p className="mt-2 text-base text-muted">Pakai email dan kata sandi akunmu.</p>
+          <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4" aria-describedby={error ? "masuk-error" : undefined}>
             {error && (
               <div
                 id="masuk-error"
@@ -130,16 +128,18 @@ export default function Masuk() {
           </form>
         </Card>
 
-        <p className="mt-4 text-base text-ink">
-          Belum punya akun?{" "}
-          <Link to="/daftar" className="font-semibold text-navy-800 underline underline-offset-4">
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-1.5 text-base text-ink">
+          Belum punya akun?
+          <Link to="/daftar" className="inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4">
             Daftar
           </Link>
         </p>
 
-        <Button to="/" variant="ghost" icon={ArrowLeft} className="-ml-3 mt-2">
-          Kembali ke halaman awal
-        </Button>
+        <div className="mt-1 flex justify-center">
+          <Button to="/" variant="ghost" icon={ArrowLeft}>
+            Kembali ke halaman awal
+          </Button>
+        </div>
       </div>
     </div>
   );
