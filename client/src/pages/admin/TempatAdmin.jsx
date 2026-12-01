@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, MapPin, Plus, RefreshCw, SearchX } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { getTempatList, hapusTempat } from "../../api/admin";
-import { BottomSheet, Button, Card, Chip, EmptyState, SelectField, Skeleton, TextField, Divider } from "../../components/ui";
+import { BottomSheet, Button, Card, Chip, EmptyState, SelectField, Skeleton, TextField, PageHeader } from "../../components/ui";
 import { useLoad } from "../../features/admin/useLoad";
 
 const cocok = (t, kata) =>
@@ -44,18 +44,15 @@ export default function TempatAdmin() {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Tempat magang</h1>
-          <p className="mt-2 max-w-prose text-base text-muted">
-            Lowongan yang dibandingkan untuk mahasiswa, lengkap dengan kompetensi yang dibutuhkannya.
-          </p>
-        </div>
-        <Button to="/admin/tempat/baru" icon={Plus}>
-          Tambah tempat
-        </Button>
-      </header>
-      <Divider className="mt-4 text-navy-400" />
+      <PageHeader
+        judul="Tempat magang"
+        deskripsi="Lowongan yang dibandingkan untuk mahasiswa, lengkap dengan kompetensi yang dibutuhkannya."
+        aksi={
+          <Button to="/admin/tempat/baru" icon={Plus}>
+            Tambah tempat
+          </Button>
+        }
+      />
 
       {pesan && (
         <p role="status" className="motion-pop mt-4 flex items-center gap-2 rounded-ctl bg-navy-100 px-4 py-3 text-sm font-semibold text-navy-900">
@@ -155,7 +152,7 @@ export default function TempatAdmin() {
                           <span className="font-mono text-sm font-semibold text-navy-800">{t.kode_tempat}</span>
                           <Chip tone={t.status_alternatif === "Dipakai" ? "navy" : "neutral"}>{t.status_alternatif}</Chip>
                         </p>
-                        <h2 id={`tempat-${t.kode_tempat}`} className="mt-1 font-display text-xl font-semibold leading-snug">
+                        <h2 id={`tempat-${t.kode_tempat}`} className="mt-1 text-xl font-semibold leading-snug text-navy-900">
                           {t.nama_perusahaan}
                         </h2>
                         <p className="text-sm text-muted">{t.posisi}</p>

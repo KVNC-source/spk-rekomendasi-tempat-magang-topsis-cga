@@ -12,7 +12,7 @@ import {
   Skeleton,
   TextAreaField,
   TextField,
-  Divider,
+  PageHeader,
 } from "../../components/ui";
 import { useLoad } from "../../features/admin/useLoad";
 import { LEVELS } from "../../lib/levels";
@@ -122,7 +122,7 @@ function Isi({ referensi, tempat }) {
       )}
 
       <Card as="section" aria-labelledby="sec-data" className="space-y-4">
-        <h2 id="sec-data" className="font-display text-xl font-semibold leading-tight">Data lowongan</h2>
+        <h2 id="sec-data" className="text-xl font-semibold leading-tight text-navy-900">Data lowongan</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {baru ? (
             <TextField id="kode_tempat" label="Kode tempat" mono hint="Dibuat otomatis. Tidak bisa diubah setelah disimpan." value={form.kode_tempat} error={errors.kode_tempat} onChange={isi("kode_tempat")} autoComplete="off" />
@@ -144,7 +144,7 @@ function Isi({ referensi, tempat }) {
 
       <Card as="section" aria-labelledby="sec-lokasi" className="space-y-4">
         <div>
-          <h2 id="sec-lokasi" className="font-display text-xl font-semibold leading-tight">Lokasi dan cara kerja</h2>
+          <h2 id="sec-lokasi" className="text-xl font-semibold leading-tight text-navy-900">Lokasi dan cara kerja</h2>
           <p className="mt-1 max-w-prose text-sm text-muted">
             Koordinat dipakai untuk menghitung jarak dan harus berada di wilayah Indonesia (lintang {koma(latMin)} sampai {koma(latMax)}, bujur {koma(lonMin)} sampai {koma(lonMax)}).
           </p>
@@ -165,7 +165,7 @@ function Isi({ referensi, tempat }) {
       </Card>
 
       <Card as="section" aria-labelledby="sec-benefit" className="space-y-4">
-        <h2 id="sec-benefit" className="font-display text-xl font-semibold leading-tight">Benefit dan reputasi</h2>
+        <h2 id="sec-benefit" className="text-xl font-semibold leading-tight text-navy-900">Benefit dan reputasi</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField id="benefit_finansial" label="Benefit finansial (boleh kosong)" mono inputMode="decimal" hint="Juta rupiah per bulan, misalnya 1,225 untuk Rp 1.225.000. Kosong dihitung dengan nilai tengah dan ditandai “perkiraan”." value={form.benefit_finansial} error={errors.benefit_finansial} onChange={isi("benefit_finansial")} autoComplete="off" />
           <TextField id="reputasi" label="Reputasi 1 sampai 5 (boleh kosong)" mono inputMode="decimal" hint="Boleh satu desimal, misalnya 4,6. Kosong dihitung dengan nilai tengah dan ditandai “perkiraan”." value={form.reputasi} error={errors.reputasi} onChange={isi("reputasi")} autoComplete="off" />
@@ -173,7 +173,7 @@ function Isi({ referensi, tempat }) {
       </Card>
 
       <Card as="section" aria-labelledby="sec-status" className="space-y-4">
-        <h2 id="sec-status" className="font-display text-xl font-semibold leading-tight">Status</h2>
+        <h2 id="sec-status" className="text-xl font-semibold leading-tight text-navy-900">Status</h2>
         <SelectField id="status_alternatif" label="Status di perhitungan" value={form.status_alternatif} error={errors.status_alternatif} onChange={isi("status_alternatif")}>
           <option value="Dipakai">Dipakai (ikut dihitung)</option>
           <option value="Dikeluarkan">Dikeluarkan (tidak ikut dihitung)</option>
@@ -190,7 +190,7 @@ function Isi({ referensi, tempat }) {
       <Card as="section" aria-labelledby="sec-kebutuhan" className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 id="sec-kebutuhan" className="font-display text-xl font-semibold leading-tight">Kebutuhan kompetensi</h2>
+            <h2 id="sec-kebutuhan" className="text-xl font-semibold leading-tight text-navy-900">Kebutuhan kompetensi</h2>
             <p className="mt-1 max-w-prose text-sm text-muted">Level minimum 1 sampai 4. Wajib dihitung 60%, opsional 40% (kalau ada).</p>
           </div>
           <Chip tone={dikeluarkan || jumlahWajib > 0 ? "navy" : "coral"}>
@@ -265,12 +265,7 @@ export default function TempatForm() {
       <Button to="/admin/tempat" variant="ghost" icon={ArrowLeft} className="-ml-3">
         Kembali ke daftar
       </Button>
-      <header className="mt-2">
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">
-          {kode ? "Ubah tempat magang" : "Tambah tempat magang"}
-        </h1>
-        <Divider className="mt-4 text-navy-400" />
-      </header>
+      <PageHeader className="mt-2" judul={kode ? "Ubah tempat magang" : "Tambah tempat magang"} />
 
       {status === "loading" && (
         <div role="status" aria-label="Sedang memuat form" className="mt-5 space-y-4">

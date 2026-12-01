@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, CircleAlert, Info, RefreshCw, Save } from "lucide-react";
 import { getKriteria, simpanBobot } from "../../api/admin";
-import { ActionBar, Button, Card, Chip, EmptyState, Skeleton, TextField, Divider } from "../../components/ui";
+import { ActionBar, Button, Card, Chip, EmptyState, Skeleton, TextField, PageHeader } from "../../components/ui";
 import { useLoad } from "../../features/admin/useLoad";
 import { formatNumber, formatTrim } from "../../lib/format";
 
@@ -55,13 +55,7 @@ export default function KriteriaAdmin() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
-      <header>
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Kriteria TOPSIS</h1>
-        <p className="mt-2 max-w-prose text-base text-muted">
-          Bobot C1 sampai C7 untuk membandingkan tempat magang. Totalnya harus tepat 1,00.
-        </p>
-        <Divider className="mt-4 text-navy-400" />
-      </header>
+      <PageHeader judul="Kriteria TOPSIS" deskripsi="Bobot C1 sampai C7 untuk membandingkan tempat magang. Totalnya harus tepat 1,00." />
 
       <Card tone="quiet" className="mt-5 flex gap-3" role="note">
         <Info aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-navy-700" />

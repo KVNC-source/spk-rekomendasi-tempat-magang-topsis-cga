@@ -10,7 +10,7 @@ import {
   Skeleton,
   TextAreaField,
   TextField,
-  Divider,
+  PageHeader,
 } from "../../components/ui";
 import { useLoad } from "../../features/admin/useLoad";
 
@@ -99,19 +99,15 @@ export default function KompetensiAdmin() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Kompetensi</h1>
-          <p className="mt-2 max-w-prose text-base text-muted">
-            Elemen yang dinilai mahasiswa di profilnya. Skala level tetap 0 sampai 4 (Belum punya sampai Ahli) dan tidak
-            bisa diubah dari sini.
-          </p>
-        </div>
-        <Button icon={Plus} onClick={() => buka({ mode: "baru" })}>
-          Tambah kompetensi
-        </Button>
-      </header>
-      <Divider className="mt-4 text-navy-400" />
+      <PageHeader
+        judul="Kompetensi"
+        deskripsi="Elemen yang dinilai mahasiswa di profilnya. Skala level tetap 0 sampai 4 (Belum punya sampai Ahli) dan tidak bisa diubah dari sini."
+        aksi={
+          <Button icon={Plus} onClick={() => buka({ mode: "baru" })}>
+            Tambah kompetensi
+          </Button>
+        }
+      />
 
       {pesan && (
         <p role="status" className="motion-pop mt-4 flex items-center gap-2 rounded-ctl bg-navy-100 px-4 py-3 text-sm font-semibold text-navy-900">
@@ -153,7 +149,7 @@ export default function KompetensiAdmin() {
         {status === "ready" &&
           groups.map((group) => (
             <section key={group.kategori} aria-label={`Kategori ${group.kategori}`}>
-              <h2 className="mb-2 flex items-center gap-2 font-display text-xl font-semibold text-ink">
+              <h2 className="mb-3 flex items-center gap-2 text-2xl font-semibold text-navy-900">
                 {group.kategori}
                 <Chip>
                   <span className="font-mono">{group.items.length}</span>

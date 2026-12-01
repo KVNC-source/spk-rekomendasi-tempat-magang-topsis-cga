@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { BookmarkCheck, ClipboardList, Landmark, RefreshCw, Scale, Sparkles, TriangleAlert, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getKompetensiAdmin, getKriteria, getRingkasan, getTempatList } from "../../api/admin";
-import { Button, Card, EmptyState, Skeleton, StatCard, Divider } from "../../components/ui";
+import { Button, Card, EmptyState, Skeleton, StatCard, PageHeader } from "../../components/ui";
 import { useLoad } from "../../features/admin/useLoad";
 import { formatNumber } from "../../lib/format";
 
@@ -23,13 +23,7 @@ export default function AdminHome() {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
-      <header>
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] text-ink md:text-4xl">Data referensi</h1>
-        <p className="mt-2 max-w-prose text-base text-muted">
-          Yang kamu ubah di sini dipakai perhitungan rekomendasi berikutnya.
-        </p>
-        <Divider className="mt-4 text-navy-400" />
-      </header>
+      <PageHeader judul="Data referensi" deskripsi="Yang kamu ubah di sini dipakai perhitungan rekomendasi berikutnya." />
 
       {status === "loading" && (
         <div role="status" aria-label="Sedang memuat ringkasan" className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -85,7 +79,7 @@ export default function AdminHome() {
           </div>
 
           <section aria-labelledby="sec-responden">
-            <h2 id="sec-responden" className="mb-2 font-display text-xl font-semibold text-ink">
+            <h2 id="sec-responden" className="mb-3 text-2xl font-semibold text-navy-900">
               Responden
             </h2>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -121,7 +115,7 @@ export default function AdminHome() {
                   to={item.to}
                   className="press block h-full rounded-card border border-line bg-surface p-4 hover:border-line-strong md:p-5"
                 >
-                  <span className="font-display text-xl font-semibold text-ink">{item.title}</span>
+                  <span className="text-xl font-semibold text-navy-900">{item.title}</span>
                   <span className="mt-1 block text-sm text-muted">{item.text}</span>
                 </Link>
               </li>
