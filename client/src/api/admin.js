@@ -19,7 +19,7 @@
  *             saran_kode_tempat, saran_kode_kompetensi }
  *
  *   GET  /api/admin/kriteria -> { kriteria: [{ kode_kriteria, nama_kriteria, bobot, tipe }],
- *                                 total, sementara: true, catatan }
+ *                                 total, sementara: false, catatan }
  *   PUT  /api/admin/kriteria  body { bobot: { C1: 0.3, ... C7 } }   all seven, total exactly 1.00
  *        -> the same as GET plus peringatan: [string] (a weight of 0 has no effect)
  *

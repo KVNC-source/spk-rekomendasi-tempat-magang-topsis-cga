@@ -143,7 +143,7 @@ export default function ProfilKompetensi() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-48 pt-4 md:px-8 lg:pb-10 lg:pt-8">
       <PageHeader
-        langkah={`${firstName ? `Halo, ${firstName}` : "Halo"} · langkah 1 dari 3`}
+        langkah={`${firstName ? `Halo, ${firstName}` : "Halo"} · Langkah 1 dari 3`}
         judul="Profil Kompetensi"
         deskripsi="Nilai seberapa jauh kemampuanmu di tiap elemen. Jawabanmu dipakai untuk mencocokkanmu dengan tempat magang."
       />

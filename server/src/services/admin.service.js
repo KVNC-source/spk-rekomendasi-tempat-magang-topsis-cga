@@ -24,7 +24,7 @@ const num = (value) => (value === null || value === undefined ? null : Number(va
 const isoDate = (value) => (value ? new Date(value).toISOString().slice(0, 10) : null);
 const urutKode = (a, b) => Number(a.kode_kompetensi.slice(1)) - Number(b.kode_kompetensi.slice(1));
 
-const CATATAN_BOBOT = 'Bobot sementara, menunggu validasi pakar.';
+const CATATAN_BOBOT = 'Bobot telah divalidasi oleh Koordinator Program Studi.';
 const MODE_KERJA_SARAN = ['On-site', 'Hybrid', 'Remote/WFH', 'Tidak dinyatakan'];
 
 const tolakJikaSalah = (kesalahan) => {
@@ -91,7 +91,7 @@ export function createAdminService({ repository, now = () => new Date() }) {
       tipe: r.tipe,
     }));
     const total = Math.round(kriteria.reduce((s, k) => s + Math.round(k.bobot * 10000), 0)) / 10000;
-    return { kriteria, total, sementara: true, catatan: CATATAN_BOBOT };
+    return { kriteria, total, sementara: false, catatan: CATATAN_BOBOT };
   }
 
   async function ubahBobot(input) {

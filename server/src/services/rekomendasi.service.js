@@ -101,7 +101,7 @@ export function createRekomendasiService({ repository, now = () => new Date(), g
     const warnings = [...hasil.warnings];
     warnings.push(
       'C7 (Pengalaman & Sertifikasi) memakai rumus sementara (jumlah proyek × bobot + jumlah sertifikasi × bobot, bobot 1 dan 1; lib/skorPengalaman.js) dan bernilai sama untuk semua lowongan, sehingga C7 tidak memengaruhi urutan.',
-      'Bobot kriteria (kriteria_topsis) bersifat sementara, menunggu validasi Koorprodi.',
+      'Bobot kriteria (kriteria_topsis) telah divalidasi oleh Koordinator Program Studi.',
       'NCF/NSF (0.6/0.4) dan nilai C2 bersumber dari engine 0.3.0 (cga.js, config.js; sementara, menunggu persetujuan dosen); tabel pemetaan_bidang belum dipakai.'
     );
     for (const k of kompetensiRows) {

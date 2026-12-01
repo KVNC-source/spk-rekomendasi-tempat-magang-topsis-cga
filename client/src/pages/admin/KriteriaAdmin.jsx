@@ -61,7 +61,9 @@ export default function KriteriaAdmin() {
         <Info aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-navy-700" />
         <div className="max-w-prose text-sm leading-relaxed text-ink">
           <p>
-            <Chip tone="coral">Sementara, menunggu validasi pakar</Chip>
+            <Chip tone="navy" icon={Check}>
+              Bobot telah divalidasi oleh Koordinator Program Studi.
+            </Chip>
           </p>
           <p className="mt-2">
             Perubahan yang kamu simpan dipakai pada perhitungan rekomendasi berikutnya. Hasil yang sudah dilihat

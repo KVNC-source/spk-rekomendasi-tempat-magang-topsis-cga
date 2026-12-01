@@ -73,7 +73,7 @@ export default function AdminHome() {
             <StatCard
               label="Total bobot kriteria"
               value={formatNumber(total, 2)}
-              hint={totalBenar ? "Tepat 1,00. Sementara, menunggu validasi pakar." : "Harus tepat 1,00"}
+              hint={totalBenar ? "Tepat 1,00. Bobot telah divalidasi oleh Koordinator Program Studi." : "Harus tepat 1,00"}
               icon={Scale}
             />
           </div>

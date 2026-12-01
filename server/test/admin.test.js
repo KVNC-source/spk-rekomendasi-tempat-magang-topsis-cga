@@ -113,13 +113,13 @@ const galat422 = (field) => (e) => e.status === 422 && Boolean(e.details?.kesala
 
 // -------------------------------------------------------------------- kriteria
 
-test('kriteria: GET returns the weights, the total and the "sementara" label', async () => {
+test('kriteria: GET returns the weights, the total and the validation note', async () => {
   const { service } = buat();
   const hasil = await service.daftarKriteria();
   assert.equal(hasil.kriteria.length, 7);
   assert.equal(hasil.total, 1);
-  assert.equal(hasil.sementara, true);
-  assert.match(hasil.catatan, /sementara, menunggu validasi pakar/);
+  assert.equal(hasil.sementara, false);
+  assert.equal(hasil.catatan, 'Bobot telah divalidasi oleh Koordinator Program Studi.');
 });
 
 test('kriteria: a total other than 1.00 is refused and nothing is saved', async () => {

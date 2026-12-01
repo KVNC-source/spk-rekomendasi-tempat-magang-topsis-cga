@@ -57,10 +57,7 @@ export default function Masuk() {
       <div className="w-full max-w-md">
         <Link to="/" className="mx-auto mb-6 flex min-h-11 w-fit items-center gap-2.5 rounded-ctl">
           <BrandMark className="size-10" />
-          <span className="leading-tight">
-            <span className="block text-lg font-semibold text-navy-900">SPK Magang</span>
-            <span className="block text-xs text-muted">Teknik Informatika · Unsrat</span>
-          </span>
+          <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
         </Link>
 
         <Card className="p-6 md:p-8">

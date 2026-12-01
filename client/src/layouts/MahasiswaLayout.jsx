@@ -29,10 +29,7 @@ function Sidebar() {
     <aside className="sticky top-0 hidden h-dvh flex-col border-r border-mist-200 bg-surface p-5 lg:flex print:hidden">
       <div className="flex items-center gap-2.5 px-1 pb-8 pt-1">
         <BrandMark className="size-9" />
-        <div className="leading-tight">
-          <p className="text-lg font-semibold text-navy-900">SPK Magang</p>
-          <p className="text-xs text-muted">Teknik Informatika · Unsrat</p>
-        </div>
+        <p className="text-lg font-semibold text-navy-900">SPK Magang</p>
       </div>
 
       <nav aria-label="Menu mahasiswa" className="flex flex-col gap-1">
