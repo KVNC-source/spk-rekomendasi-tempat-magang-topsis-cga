@@ -143,8 +143,30 @@ test('benefit and reputasi are optional, with their ranges', () => {
   assert.deepEqual(cek(tempatValid({ benefit_finansial: null, reputasi: null })).kesalahan, {});
   assert.deepEqual(cek(tempatValid({ benefit_finansial: '', reputasi: '' })).kesalahan, {});
   assert.deepEqual(cek(tempatValid({ benefit_finansial: 0, reputasi: 1 })).kesalahan, {});
-  for (const reputasi of [0, 6, 3.5, 'bagus']) adaGalat(cek(tempatValid({ reputasi })), 'reputasi');
-  for (const benefit of [-1, 1.234, 'banyak', 1e7]) adaGalat(cek(tempatValid({ benefit_finansial: benefit })), 'benefit_finansial');
+  for (const reputasi of [0, 6, 0.9, 'bagus']) adaGalat(cek(tempatValid({ reputasi })), 'reputasi');
+  for (const benefit of [-1, 1.2345, 'banyak', 1e7]) adaGalat(cek(tempatValid({ benefit_finansial: benefit })), 'benefit_finansial');
+});
+
+test('reputasi may have one decimal (a rating such as 4,6); more decimals or more than 5 is refused', () => {
+  for (const [masuk, tersimpan] of [[4.6, 4.6], ['4,6', 4.6], ['4.6', 4.6], [5, 5], [1, 1], ['3,5', 3.5]]) {
+    const hasil = cek(tempatValid({ reputasi: masuk }));
+    assert.deepEqual(hasil.kesalahan, {}, String(masuk));
+    assert.equal(hasil.data.reputasi, tersimpan, String(masuk));
+  }
+  for (const reputasi of [5.1, 4.65, '4,65', 0.5]) {
+    const hasil = cek(tempatValid({ reputasi }));
+    adaGalat(hasil, 'reputasi');
+    assert.match(hasil.kesalahan.reputasi, /1 sampai 5 dengan paling banyak 1 angka di belakang koma/);
+  }
+});
+
+test('benefit may have three decimals (1,225 = Rp 1.225.000)', () => {
+  for (const [masuk, tersimpan] of [[1.225, 1.225], ['1,225', 1.225], [0, 0], [3.25, 3.25]]) {
+    const hasil = cek(tempatValid({ benefit_finansial: masuk }));
+    assert.deepEqual(hasil.kesalahan, {}, String(masuk));
+    assert.equal(hasil.data.benefit_finansial, tersimpan, String(masuk));
+  }
+  assert.match(cek(tempatValid({ benefit_finansial: '1,2345' })).kesalahan.benefit_finansial, /maksimal 3 angka di belakang koma/);
 });
 
 test('sumber_url must be an http(s) address; tanggal_akses a real date that is not in the future', () => {

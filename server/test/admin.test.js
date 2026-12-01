@@ -364,3 +364,16 @@ test('GET /api/kompetensi: any signed-in user, 401 without a session; shape of t
     }
   });
 });
+
+test('tempat: a decimal reputasi and a three-decimal benefit come back as numbers (4.6, 1.225)', async () => {
+  const { service, repository } = buat();
+  const t05 = repository.state.tempat.find((t) => t.kode_tempat === 'T05');
+  // Prisma hands Decimal columns back as Decimal objects; they turn into text in JSON
+  t05.reputasi = '4.6';
+  t05.benefit_finansial = '1.225';
+  const hasil = await service.ambilTempat('T05');
+  assert.equal(hasil.reputasi, 4.6);
+  assert.equal(hasil.benefit_finansial, 1.225);
+  const daftar = await service.daftarTempat();
+  assert.equal(daftar.find((t) => t.kode_tempat === 'T05').reputasi, 4.6);
+});

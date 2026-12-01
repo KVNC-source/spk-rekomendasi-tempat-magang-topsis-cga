@@ -135,3 +135,15 @@ test('sidikProfil: an unanswered kompetensi and an explicit level 0 are the same
   assert.equal(k06.level_penguasaan, 0); // the sample answers K06 with an explicit 0
   assert.equal(profil({}, mahasiswa.kompetensi_mahasiswa.filter((km) => km !== k06)), profilDasar);
 });
+
+test('sidikData: reputasi (one decimal) and benefit (three decimals) are compared as numbers at their precision', () => {
+  const kode = tempatRows[0].kode_tempat;
+  const dengan = (ubah) => data({ tempatRows: tempatRows.map((t) => (t.kode_tempat === kode ? { ...t, ...ubah } : t)) });
+  // the same rating written three ways is the same data
+  assert.equal(sidikData(dengan({ reputasi: '4.6' })), sidikData(dengan({ reputasi: 4.6 })));
+  assert.equal(sidikData(dengan({ reputasi: '4.60' })), sidikData(dengan({ reputasi: 4.6 })));
+  // a different rating, or a benefit that differs only in the third decimal, is a change
+  assert.notEqual(sidikData(dengan({ reputasi: 4.6 })), sidikData(dengan({ reputasi: 4.7 })));
+  assert.notEqual(sidikData(dengan({ reputasi: 4.6 })), sidikData(dengan({ reputasi: null })));
+  assert.notEqual(sidikData(dengan({ benefit_finansial: '1.225' })), sidikData(dengan({ benefit_finansial: '1.23' })));
+});

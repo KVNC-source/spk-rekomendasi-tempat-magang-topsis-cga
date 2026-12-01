@@ -31,7 +31,7 @@ export const tempatRows = dataset.tempat.map((t, i) => ({
   latitude: decimal(t.lat),
   longitude: decimal(t.lon),
   benefit_finansial: decimal(t.benefitFinansial),
-  reputasi: t.reputasi,
+  reputasi: decimal(t.reputasi),
   status_alternatif: t.statusAlternatif,
   alasan_dikeluarkan: t.alasanDikeluarkan,
   sumber_url: t.sumberUrl,

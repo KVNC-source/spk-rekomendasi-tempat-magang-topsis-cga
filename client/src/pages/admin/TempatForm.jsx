@@ -167,8 +167,8 @@ function Isi({ referensi, tempat }) {
       <Card as="section" aria-labelledby="sec-benefit" className="space-y-4">
         <h2 id="sec-benefit" className="font-display text-xl font-semibold leading-tight">Benefit dan reputasi</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField id="benefit_finansial" label="Benefit finansial (boleh kosong)" mono inputMode="decimal" hint="Juta rupiah per bulan. Kosong dihitung dengan nilai tengah dan ditandai “perkiraan”." value={form.benefit_finansial} error={errors.benefit_finansial} onChange={isi("benefit_finansial")} autoComplete="off" />
-          <TextField id="reputasi" label="Reputasi 1 sampai 5 (boleh kosong)" mono inputMode="numeric" hint="Kosong dianggap perkiraan." value={form.reputasi} error={errors.reputasi} onChange={isi("reputasi")} autoComplete="off" />
+          <TextField id="benefit_finansial" label="Benefit finansial (boleh kosong)" mono inputMode="decimal" hint="Juta rupiah per bulan, misalnya 1,225 untuk Rp 1.225.000. Kosong dihitung dengan nilai tengah dan ditandai “perkiraan”." value={form.benefit_finansial} error={errors.benefit_finansial} onChange={isi("benefit_finansial")} autoComplete="off" />
+          <TextField id="reputasi" label="Reputasi 1 sampai 5 (boleh kosong)" mono inputMode="decimal" hint="Boleh satu desimal, misalnya 4,6. Kosong dihitung dengan nilai tengah dan ditandai “perkiraan”." value={form.reputasi} error={errors.reputasi} onChange={isi("reputasi")} autoComplete="off" />
         </div>
       </Card>
 

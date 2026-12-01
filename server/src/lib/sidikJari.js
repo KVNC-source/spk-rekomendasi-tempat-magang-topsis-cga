@@ -93,8 +93,8 @@ export function sidikData({ tempatRows, kompetensiRows, kriteriaRows }, konfigEn
         tanggalAkses: tanggal(t.tanggal_akses),
         lat: tetap(t.latitude, 6),
         lon: tetap(t.longitude, 6),
-        benefit: tetap(t.benefit_finansial, 2),
-        reputasi: t.reputasi ?? null,
+        benefit: tetap(t.benefit_finansial, 3),
+        reputasi: tetap(t.reputasi, 1),
         kebutuhan: [...t.kebutuhan_kompetensi]
           .sort((a, b) => urutKode(a.kompetensi.kode_kompetensi, b.kompetensi.kode_kompetensi))
           .map((k) => ({

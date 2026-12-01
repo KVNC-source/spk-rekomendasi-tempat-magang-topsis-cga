@@ -50,7 +50,7 @@ export function ubahKeTempatAdmin(row) {
     longitude: num(row.longitude),
     mode_kerja: row.mode_kerja ?? null,
     benefit_finansial: num(row.benefit_finansial),
-    reputasi: row.reputasi ?? null,
+    reputasi: num(row.reputasi),
     status_alternatif: row.status_alternatif,
     alasan_dikeluarkan: row.alasan_dikeluarkan ?? null,
     sumber_url: row.sumber_url ?? null,

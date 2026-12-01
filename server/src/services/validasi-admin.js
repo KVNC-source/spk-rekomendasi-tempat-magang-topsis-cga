@@ -120,13 +120,14 @@ export function validasiTempat(input, { kodeKompetensi, mode, sekarang = new Dat
   if (Number.isNaN(benefit)) salah('benefit_finansial', 'Benefit harus berupa angka (juta rupiah per bulan), atau kosongkan.');
   else if (benefit !== null) {
     if (benefit < 0) salah('benefit_finansial', 'Benefit tidak boleh negatif.');
-    else if (benefit > 999999.99) salah('benefit_finansial', 'Benefit terlalu besar.');
-    else if (!punyaDesimalMaks(benefit, 2)) salah('benefit_finansial', 'Benefit maksimal 2 angka di belakang koma.');
+    else if (benefit > 999999.999) salah('benefit_finansial', 'Benefit terlalu besar.');
+    else if (!punyaDesimalMaks(benefit, 3)) salah('benefit_finansial', 'Benefit maksimal 3 angka di belakang koma (misalnya 1,225 untuk Rp 1.225.000).');
   }
 
+  // A rating such as 4,6: 1 to 5 with at most one decimal (the column is DECIMAL(2,1)).
   const reputasi = angka(body.reputasi);
-  if (Number.isNaN(reputasi) || (reputasi !== null && (!Number.isInteger(reputasi) || reputasi < 1 || reputasi > 5))) {
-    salah('reputasi', 'Reputasi harus bilangan bulat 1 sampai 5, atau kosongkan.');
+  if (Number.isNaN(reputasi) || (reputasi !== null && (reputasi < 1 || reputasi > 5 || !punyaDesimalMaks(reputasi, 1)))) {
+    salah('reputasi', 'Reputasi harus angka 1 sampai 5 dengan paling banyak 1 angka di belakang koma (misalnya 4,6), atau kosongkan.');
   }
 
   const status = teks(body.status_alternatif);

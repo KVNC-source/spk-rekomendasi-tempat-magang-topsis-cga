@@ -156,9 +156,11 @@ model TempatMagang {
   lokasi            String   @db.VarChar(255) // [C4] display label only
   // [C5] juta Rp / bulan. [Tahap 2] nullable: most lowongan do not state it; the
   // engine imputes the median and flags the value as "perkiraan".
-  benefit_finansial Decimal? @db.Decimal(8, 2)
-  // [C6] 1-5. [Tahap 2] nullable: no lowongan has a value yet (engine uses a constant).
-  reputasi          Int?
+  // 3 decimals, so an allowance such as Rp 1.225.000 (1.225) is kept exactly.
+  benefit_finansial Decimal? @db.Decimal(9, 3)
+  // [C6] 1-5 with one decimal (a company rating such as 4.6). Nullable: a lowongan without a
+  // rating gets the engine's median and is flagged as "perkiraan".
+  reputasi          Decimal? @db.Decimal(2, 1)
   deskripsi         String?  @db.Text
 
   // [ADDED, Tahap 2] fields of the lowongan dataset that the engine needs.
