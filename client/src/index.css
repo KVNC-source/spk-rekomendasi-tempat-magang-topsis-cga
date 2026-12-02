@@ -69,7 +69,12 @@
 
   --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /*
+   * The number face. Numbers and codes (persen, Ci, NIM, kode) use IBM Plex Sans with tabular figures
+   * (see `.font-mono` in the base layer), not a monospace font: in IBM Plex Mono the decimal comma takes
+   * a whole character cell, so "95,6%" read as "95 , 6%". The text itself was always right (lib/format.js).
+   */
+  --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* Radii: small tiles, controls, cards, large panels. Nothing else. */
   --radius-tile: 0.375rem;
@@ -206,6 +211,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numbers line up in columns (tabular figures) wherever the number face is used. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Typographic care. */
