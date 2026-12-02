@@ -113,7 +113,7 @@ function Isi({ referensi, tempat }) {
   const sudahDipilih = (uidBaris) => new Set(kebutuhan.filter((r) => r.uid !== uidBaris).map((r) => r.kompetensi));
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="mt-5 space-y-4">
+    <form noValidate onSubmit={handleSubmit} className="mt-8 space-y-6 lg:space-y-8">
       {galatUmum && (
         <div role="alert" className="motion-pop flex items-start gap-2 rounded-ctl border border-coral-300 bg-coral-50 p-3 text-sm font-medium text-coral-700">
           <CircleAlert aria-hidden="true" size={18} className="mt-0.5 shrink-0" />
@@ -261,7 +261,7 @@ export default function TempatForm() {
   const { status, data, error, reload } = useLoad(load);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-4 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-4 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-6">
       <Button to="/admin/tempat" variant="ghost" icon={ArrowLeft} className="-ml-3">
         Kembali ke daftar
       </Button>

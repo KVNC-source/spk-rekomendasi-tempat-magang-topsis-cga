@@ -25,7 +25,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
   return (
     <article
       aria-labelledby={`rek-${item.id}`}
-      className={`${motion.className} rounded-card p-4 text-ink md:p-5 ${
+      className={`${motion.className} rounded-card p-5 text-ink lg:p-8 ${
         top ? "border-2 border-azure-500 bg-surface shadow-lg shadow-navy-900/10" : "border border-mist-200 bg-surface shadow-lg shadow-navy-900/5"
       }`}
       style={motion.style}
@@ -34,7 +34,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
         <div className="w-14 shrink-0">
           <p
             aria-label={`Peringkat ${item.rank}`}
-            className={`font-mono font-semibold leading-none ${top ? "text-5xl text-azure-600" : "text-4xl text-navy-700"}`}
+            className={`font-mono font-semibold leading-none ${top ? "text-4xl text-azure-600" : "text-3xl text-navy-700"}`}
           >
             {item.rank}
           </p>
@@ -45,7 +45,7 @@ export default function RankingCard({ item, kotaAsal, motion }) {
               Peringkat teratas
             </Chip>
           )}
-          <h2 id={`rek-${item.id}`} className="text-xl font-semibold leading-snug text-navy-900">
+          <h2 id={`rek-${item.id}`} className="text-lg font-semibold leading-snug text-navy-900">
             {item.namaPerusahaan}
           </h2>
           <p className="mt-0.5 text-sm text-muted">{item.posisi}</p>

@@ -54,10 +54,10 @@ export default function KriteriaAdmin() {
   const totalTeks = totalUnit === null ? "–" : formatNumber(totalUnit / UNIT, totalUnit % 100 === 0 ? 2 : 4);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-8">
       <PageHeader judul="Kriteria TOPSIS" deskripsi="Bobot C1 sampai C7 untuk membandingkan tempat magang. Totalnya harus tepat 1,00." />
 
-      <Card tone="quiet" className="mt-5 flex gap-3" role="note">
+      <Card tone="quiet" className="mt-8 flex gap-3" role="note">
         <Info aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-navy-700" />
         <div className="max-w-prose text-sm leading-relaxed text-ink">
           <p>
@@ -72,7 +72,7 @@ export default function KriteriaAdmin() {
         </div>
       </Card>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-6 space-y-6 lg:space-y-8">
         {status === "loading" && (
           <Card role="status" aria-label="Sedang memuat bobot kriteria">
             {[0, 1, 2, 3].map((i) => (

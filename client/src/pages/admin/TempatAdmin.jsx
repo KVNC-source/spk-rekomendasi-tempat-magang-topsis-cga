@@ -43,7 +43,7 @@ export default function TempatAdmin() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 md:px-8 lg:px-12 lg:pt-8">
       <PageHeader
         judul="Tempat magang"
         deskripsi="Lowongan yang dibandingkan untuk mahasiswa, lengkap dengan kompetensi yang dibutuhkannya."
@@ -62,7 +62,7 @@ export default function TempatAdmin() {
       )}
 
       {status === "ready" && (
-        <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem_14rem]">
+        <div className="mt-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem_14rem]">
           <TextField id="cari" label="Cari" type="search" placeholder="Nama, posisi, kode, atau lokasi" value={cari} onChange={(e) => setCari(e.target.value)} autoComplete="off" />
           <SelectField id="filter-status" label="Status" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
             <option value="">Semua</option>
@@ -80,7 +80,7 @@ export default function TempatAdmin() {
         </div>
       )}
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-6 space-y-4">
         {status === "loading" && (
           <div role="status" aria-label="Sedang memuat tempat magang" className="space-y-3">
             {[0, 1, 2, 3].map((i) => (
@@ -142,7 +142,7 @@ export default function TempatAdmin() {
             <p className="text-sm text-muted">
               Menampilkan <span className="font-mono">{tampil.length}</span> dari <span className="font-mono">{data.length}</span>
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-4 lg:space-y-6">
               {tampil.map((t) => (
                 <li key={t.kode_tempat}>
                   <Card as="article" aria-labelledby={`tempat-${t.kode_tempat}`}>
@@ -215,7 +215,7 @@ export default function TempatAdmin() {
                 Tempat ini sudah ada di <span className="font-mono">{hapus.terpakai.hasil}</span> hasil perhitungan dan{" "}
                 <span className="font-mono">{hapus.terpakai.pilihan}</span> pilihan mahasiswa, jadi tidak bisa dihapus. Ubah statusnya menjadi
                 Dikeluarkan supaya tidak ikut dihitung.{" "}
-                <Link to={`/admin/tempat/${hapus.kode_tempat}`} className="font-semibold text-navy-800 underline underline-offset-4">
+                <Link to={`/admin/tempat/${hapus.kode_tempat}`} className="tautan-teks">
                   Ubah status
                 </Link>
               </p>

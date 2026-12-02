@@ -22,11 +22,11 @@ export default function AdminHome() {
   const totalBenar = total === 1;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 md:px-8 lg:px-12 lg:pt-8">
       <PageHeader judul="Data referensi" deskripsi="Yang kamu ubah di sini dipakai perhitungan rekomendasi berikutnya." />
 
       {status === "loading" && (
-        <div role="status" aria-label="Sedang memuat ringkasan" className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div role="status" aria-label="Sedang memuat ringkasan" className="mt-8 grid gap-6 sm:grid-cols-3 lg:gap-8">
           {[0, 1, 2].map((i) => (
             <Card key={i}>
               <Skeleton className="h-4 w-1/2" />
@@ -38,7 +38,7 @@ export default function AdminHome() {
 
       {status === "error" && (
         <EmptyState
-          className="mt-5"
+          className="mt-8"
           variant="error"
           title="Ringkasan belum bisa dimuat"
           description={`${error} Coba muat ulang. Kalau masih gagal, tunggu sebentar lalu coba lagi.`}
@@ -51,7 +51,7 @@ export default function AdminHome() {
       )}
 
       {status === "ready" && (
-        <div className="mt-5 space-y-4">
+        <div className="mt-8 space-y-6 lg:space-y-10">
           {!totalBenar && (
             <Card tone="alert" className="flex gap-3" role="alert">
               <TriangleAlert aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-coral-700" />
@@ -62,7 +62,7 @@ export default function AdminHome() {
             </Card>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3 lg:gap-8">
             <StatCard
               label="Tempat magang dipakai"
               value={dipakai}
@@ -82,7 +82,7 @@ export default function AdminHome() {
             <h2 id="sec-responden" className="mb-3 text-2xl font-semibold text-navy-900">
               Responden
             </h2>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-3 lg:gap-8">
               <StatCard
                 label="Mahasiswa terdaftar"
                 value={data.ringkasan.mahasiswa_terdaftar}
@@ -104,7 +104,7 @@ export default function AdminHome() {
             </div>
           </section>
 
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-6 md:grid-cols-3 lg:gap-8">
             {[
               { to: "/admin/tempat", title: "Kelola tempat magang", text: "Tambah, ubah, atau keluarkan lowongan beserta kebutuhan kompetensinya." },
               { to: "/admin/kompetensi", title: "Kelola kompetensi", text: "Nama, kategori, dan deskripsi kompetensi yang diisi mahasiswa." },

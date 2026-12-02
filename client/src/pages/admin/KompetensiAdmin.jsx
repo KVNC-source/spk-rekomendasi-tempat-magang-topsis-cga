@@ -98,7 +98,7 @@ export default function KompetensiAdmin() {
   const item = sheet?.mode === "ubah" ? sheet.item : null;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 md:px-8 lg:pt-8">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 md:px-8 lg:px-12 lg:pt-8">
       <PageHeader
         judul="Kompetensi"
         deskripsi="Elemen yang dinilai mahasiswa di profilnya. Skala level tetap 0 sampai 4 (Belum punya sampai Ahli) dan tidak bisa diubah dari sini."
@@ -116,7 +116,7 @@ export default function KompetensiAdmin() {
         </p>
       )}
 
-      <div className="mt-5 space-y-6">
+      <div className="mt-8 space-y-6 lg:space-y-10">
         {status === "loading" && (
           <Card role="status" aria-label="Sedang memuat kompetensi">
             {[0, 1, 2, 3, 4].map((i) => (

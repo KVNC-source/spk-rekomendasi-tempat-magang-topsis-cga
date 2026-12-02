@@ -141,14 +141,14 @@ export default function ProfilKompetensi() {
   })();
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-48 pt-4 md:px-8 lg:pb-10 lg:pt-8">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-48 pt-4 md:px-8 lg:px-12 lg:pb-10 lg:pt-8">
       <PageHeader
         langkah={`${firstName ? `Halo, ${firstName}` : "Halo"} · Langkah 1 dari 3`}
         judul="Profil Kompetensi"
         deskripsi="Nilai seberapa jauh kemampuanmu di tiap elemen. Jawabanmu dipakai untuk mencocokkanmu dengan tempat magang."
       />
 
-      <section aria-label="Kelengkapan profil" className="mt-5 rounded-panel bg-navy-50 px-5 py-5 md:px-8 md:py-6">
+      <section aria-label="Kelengkapan profil" className="mt-8 rounded-panel bg-navy-50 p-5 md:p-6">
         <div className="empty:hidden">
           {load.status === "loading" && <Skeleton className="h-10 w-full" />}
           {ready && (
@@ -178,8 +178,8 @@ export default function ProfilKompetensi() {
         </Button>
       </section>
 
-      <div className="mt-6 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_20rem] 2xl:items-start 2xl:gap-8">
-        <form noValidate onSubmit={handleSubmit} className="min-w-0 space-y-5">
+      <div className="mt-8 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_20rem] 2xl:items-start 2xl:gap-8">
+        <form noValidate onSubmit={handleSubmit} className="min-w-0 space-y-6 lg:space-y-8">
           {load.status === "loading" && <ProfilSkeleton />}
 
           {load.status === "error" && (

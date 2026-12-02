@@ -7,10 +7,10 @@ const icons = { exceeded: ChevronsUp, met: Check, short: ArrowDown };
 
 /** "Belum punya" has no number worth showing (no gap); other levels read "3 · Mahir". */
 function LevelText({ level }) {
-  if (level === 0) return <span className="font-semibold">Belum punya</span>;
+  if (level === 0) return <span className="font-medium">Belum punya</span>;
   return (
     <span>
-      <span className="font-mono font-semibold">{level}</span> · {levelLabel(level)}
+      <span className="font-mono font-medium">{level}</span> · {levelLabel(level)}
     </span>
   );
 }
@@ -63,7 +63,7 @@ export default function ElementTable({ elements }) {
             className="grid grid-cols-3 gap-x-3 gap-y-2 py-3.5 md:table-row md:py-0"
           >
             <td role="cell" className={`${cell} col-span-3 md:col-span-1`}>
-              <span className="block font-semibold leading-snug text-ink">{element.nama}</span>
+              <span className="block font-medium leading-snug text-ink">{element.nama}</span>
               <Chip tone={element.isMandatory ? "navy" : "neutral"} className="mt-1.5">
                 {element.isMandatory ? "Wajib" : "Opsional"}
               </Chip>
@@ -78,7 +78,7 @@ export default function ElementTable({ elements }) {
               <LevelText level={element.levelKebutuhan} />
             </td>
             <td role="cell" data-label="Skor" className={`${cell} ${labelled} text-sm`}>
-              <span className="font-mono font-semibold">{formatNumber(element.weightScore, 1)}</span>
+              <span className="font-mono font-medium">{formatNumber(element.weightScore, 1)}</span>
               <span className="text-muted"> / 4,5</span>
             </td>
           </tr>

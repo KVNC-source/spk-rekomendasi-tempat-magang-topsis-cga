@@ -127,7 +127,7 @@ export default function Masuk() {
 
         <p className="mt-5 flex flex-wrap items-center justify-center gap-x-1.5 text-base text-ink">
           Belum punya akun?
-          <Link to="/daftar" className="inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4">
+          <Link to="/daftar" className="tautan">
             Daftar
           </Link>
         </p>

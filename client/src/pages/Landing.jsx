@@ -48,7 +48,7 @@ const TANYA = [
 
 /** A card that rests on the page: white, softly rounded, a faint shadow. */
 const kartu = "rounded-2xl border border-mist-200 bg-surface shadow-lg shadow-navy-900/5";
-const tautan = "inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4 hover:text-navy-950";
+const tautan = "tautan";
 
 function Pratinjau() {
   return (

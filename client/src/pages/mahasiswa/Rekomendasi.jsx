@@ -105,7 +105,7 @@ export default function Rekomendasi() {
   const lengkapiTujuan = rek.missingIds[0] ? `/mahasiswa/profil?fokus=${rek.missingIds[0]}` : "/mahasiswa/profil";
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-6 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-8">
       <PageHeader langkah="Langkah 2 dari 3" judul="Rekomendasi Tempat Magang">
         <div className="mt-2 text-base text-muted">
           {!loaded && <Skeleton className="h-6 w-56" />}
@@ -120,7 +120,7 @@ export default function Rekomendasi() {
         </div>
       </PageHeader>
 
-      <Card tone="quiet" className="mt-5 flex gap-3">
+      <Card tone="quiet" className="mt-8 flex gap-3">
         <Info aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-navy-700" />
         <p className="max-w-prose text-sm leading-relaxed text-ink">
           Rekomendasi ini membantumu menimbang pilihan, bukan menggantikan keputusanmu. Kamu yang memutuskan, dan
@@ -128,7 +128,7 @@ export default function Rekomendasi() {
         </p>
       </Card>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-6 space-y-6 lg:space-y-10">
         {load.status === "loading" && <RankingSkeleton label="Sedang memuat rekomendasimu" count={3} />}
 
         {load.status === "error" && (
@@ -195,7 +195,7 @@ export default function Rekomendasi() {
                   <p className="font-semibold">{lengkapiJudul}</p>
                   <p className="mt-1">
                     {lengkapiRinci} Hasil di bawah masih dari perhitungan sebelumnya.{" "}
-                    <Link to={lengkapiTujuan} className="font-semibold text-navy-800 underline underline-offset-4">
+                    <Link to={lengkapiTujuan} className="tautan-teks">
                       Lengkapi profil
                     </Link>
                   </p>
@@ -242,9 +242,10 @@ export default function Rekomendasi() {
                 }
               />
             ) : (
-              <ol className="space-y-4">
+              <ol className="grid gap-6 lg:gap-8 xl:grid-cols-2">
+                {/* From 1280px the cards sit two by two; the first one keeps the full width. */}
                 {shown.map((item, index) => (
-                  <li key={item.id}>
+                  <li key={item.id} className={`grid ${index === 0 ? "xl:col-span-2" : ""}`}>
                     <RankingCard
                       item={item}
                       kotaAsal={kotaAsal}

@@ -50,7 +50,7 @@ function CgaSummary({ cga }) {
 
 function DetailSkeleton() {
   return (
-    <div role="status" aria-label="Sedang memuat detail" className="space-y-4">
+    <div role="status" aria-label="Sedang memuat detail" className="space-y-6 lg:space-y-8">
       <Skeleton className="h-8 w-3/4" />
       <Skeleton className="h-5 w-1/2" />
       <Card>
@@ -84,7 +84,7 @@ export default function DetailRekomendasi() {
   })();
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-4 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-48 pt-4 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-6">
       <Button to={BACK} variant="ghost" icon={ArrowLeft} className="-ml-3">
         Kembali ke rekomendasi
       </Button>
@@ -159,7 +159,7 @@ export default function DetailRekomendasi() {
             </ul>
           </PageHeader>
 
-          <div className="mt-5 space-y-4">
+          <div className="mt-8 space-y-6 lg:space-y-10">
             <Card as="section" aria-labelledby="sec-cga" className="motion-rise" style={{ "--i": 0 }}>
               <h2 id="sec-cga" className="text-xl font-semibold leading-tight text-navy-900">
                 Kesesuaian kompetensi

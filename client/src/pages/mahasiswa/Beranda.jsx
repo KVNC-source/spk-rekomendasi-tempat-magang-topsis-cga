@@ -18,7 +18,7 @@ import KompetensiPrioritas from "../../features/rekomendasi/KompetensiPrioritas"
 const MAKS_TERATAS = 3;
 const MAKS_PRIORITAS = 3;
 
-const tautan = "inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4";
+const tautan = "tautan";
 
 /** "Kota Yogyakarta (Cebongan, Ngestiharjo)" -> "Kota Yogyakarta" */
 const kotaSaja = (lokasi) => lokasi.split("(")[0].trim();
@@ -35,14 +35,14 @@ function PenandaBasi({ children }) {
 
 function BerandaSkeleton() {
   return (
-    <div role="status" aria-label="Sedang memuat berandamu" className="space-y-4">
+    <div role="status" aria-label="Sedang memuat berandamu" className="space-y-6 lg:space-y-10">
       <div className="rounded-panel bg-navy-50 p-5 md:p-6">
         <Skeleton className="h-3 w-32" />
         <Skeleton className="mt-3 h-8 w-3/4" />
         <Skeleton className="mt-3 h-4 w-full" />
         <Skeleton className="mt-5 h-12 w-48" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {[0, 1].map((i) => (
           <Card key={i}>
             <Skeleton className="h-6 w-1/2" />
@@ -59,15 +59,15 @@ function LangkahBerikutnya({ langkah }) {
   return (
     <section
       aria-labelledby="langkah"
-      className="motion-rise rounded-panel bg-navy-50 px-5 py-6 md:px-8 md:py-8"
+      className="motion-rise rounded-panel bg-navy-50 p-5 md:p-6"
       style={{ "--i": 1 }}
     >
       <p className="text-sm font-semibold text-azure-700">Langkah berikutnya</p>
-      <h2 id="langkah" className="mt-2 text-2xl font-semibold leading-tight md:text-3xl text-navy-900">
+      <h2 id="langkah" className="mt-1 text-2xl font-semibold leading-tight text-navy-900">
         {langkah.judul}
       </h2>
       <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-muted">{langkah.keterangan}</p>
-      <Button to={langkah.tombol.ke} size="lg" className="mt-5 w-full sm:w-auto">
+      <Button to={langkah.tombol.ke} size="lg" className="mt-4 w-full sm:w-auto">
         {langkah.tombol.label}
       </Button>
     </section>
@@ -88,11 +88,13 @@ function KelengkapanProfil({ profil, kelengkapan }) {
       </div>
 
       <p className="mt-3 text-sm text-muted">
-        <span className="font-mono text-3xl font-semibold text-ink">{kelengkapan.persen}%</span>{" "}
+        <span className="font-mono text-[1.75rem] font-semibold leading-none text-ink">{kelengkapan.persen}%</span>{" "}
         <span className="font-mono">{kelengkapan.terisi}</span> dari <span className="font-mono">{kelengkapan.total}</span>{" "}
         kompetensi terisi
       </p>
-      <SegmentedProgress done={kelengkapan.terisi} total={kelengkapan.total} label="Kelengkapan profil kompetensi" />
+      <div className="mt-3">
+        <SegmentedProgress done={kelengkapan.terisi} total={kelengkapan.total} label="Kelengkapan profil kompetensi" />
+      </div>
 
       <p className="mt-4 text-sm text-muted">Data pendukung</p>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
@@ -133,7 +135,7 @@ function PilihanTersimpan({ pilihan, item, jumlah, basi }) {
       <Chip tone="navy" icon={BookmarkCheck} className="mb-2">
         Pilihanmu
       </Chip>
-      <h2 id="pilihan-nama" className="text-xl font-semibold leading-snug text-navy-900">
+      <h2 id="pilihan-nama" className="text-lg font-semibold leading-snug text-navy-900">
         {pilihan.namaPerusahaan}
       </h2>
       <p className="mt-0.5 text-sm text-muted">
@@ -175,7 +177,7 @@ function RekomendasiTeratas({ hasil, basi }) {
       <ol className="mt-3 divide-y divide-line">
         {teratas.map((item) => (
           <li key={item.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-            <span aria-hidden="true" className="w-6 shrink-0 font-mono text-2xl font-semibold leading-none text-navy-700">
+            <span aria-hidden="true" className="w-6 shrink-0 font-mono text-xl font-semibold leading-none text-navy-700">
               {item.rank}
             </span>
             <div className="min-w-0 flex-1">
@@ -206,7 +208,7 @@ export default function Beranda() {
   const angkatan = b.profil?.mahasiswa?.angkatan;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-8">
       <PageHeader judul={`Halo, ${diri.nama}`}>
         <p className="mt-2 text-sm text-muted">
           {diri.nim && (
@@ -223,7 +225,7 @@ export default function Beranda() {
         </p>
       </PageHeader>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-8 space-y-6 lg:space-y-10">
         {b.load.status === "loading" && <BerandaSkeleton />}
 
         {b.load.status === "error" && (
@@ -243,7 +245,7 @@ export default function Beranda() {
           <>
             <LangkahBerikutnya langkah={b.langkah} />
 
-            <div className="grid items-start gap-4 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
               <KelengkapanProfil profil={b.profil} kelengkapan={b.kelengkapan} />
               <PilihanTersimpan
                 pilihan={b.pilihan}
@@ -254,7 +256,7 @@ export default function Beranda() {
             </div>
 
             {b.hasil && (
-              <div className="grid items-start gap-4 lg:grid-cols-2">
+              <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
                 <RekomendasiTeratas hasil={b.hasil} basi={b.basi} />
                 <KompetensiPrioritas
                   ringkasan={b.hasil.ringkasanKesenjangan}

@@ -33,7 +33,7 @@ export default function Pilihan() {
 
   return (
     <>
-    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-4xl lg:pb-10 lg:pt-8 print:hidden">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-32 pt-6 md:px-8 lg:max-w-6xl lg:px-12 lg:pb-10 lg:pt-8 print:hidden">
       <PageHeader judul="Pilihanmu">
         <div className="mt-2 text-base text-muted">
           {!loaded && load.status === "loading" && <Skeleton className="h-6 w-48" />}
@@ -46,7 +46,7 @@ export default function Pilihan() {
         </div>
       </PageHeader>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-8 space-y-6 lg:space-y-10">
         {load.status === "loading" && <PilihanSkeleton />}
 
         {load.status === "error" && (
@@ -140,7 +140,7 @@ export default function Pilihan() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-navy-800 underline underline-offset-4"
+                    className="tautan press mt-1 gap-1.5"
                   >
                     Lihat lowongan asli
                     <ExternalLink aria-hidden="true" size={16} />

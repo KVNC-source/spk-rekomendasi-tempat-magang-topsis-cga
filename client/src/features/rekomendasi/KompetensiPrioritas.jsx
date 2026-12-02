@@ -67,14 +67,14 @@ export default function KompetensiPrioritas({ ringkasan, stale = false, maks = M
                 {index + 1}
               </span>
               <div className="min-w-0">
-                <p className="text-base font-semibold leading-snug text-ink">{k.nama}</p>
+                <p className="text-base font-medium leading-snug text-ink">{k.nama}</p>
                 {/* each half stays on one line; on a narrow phone the second one drops to its own line */}
                 <p className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-ink">
                   <span className="whitespace-nowrap">
-                    Levelmu: <span className="font-semibold">{levelText(k.levelMahasiswa)}</span>
+                    Levelmu: <span className="font-medium">{levelText(k.levelMahasiswa)}</span>
                   </span>
                   <span className="whitespace-nowrap">
-                    Dibutuhkan hingga: <span className="font-semibold">{levelText(k.levelDibutuhkan)}</span>
+                    Dibutuhkan hingga: <span className="font-medium">{levelText(k.levelDibutuhkan)}</span>
                   </span>
                 </p>
                 <p className="mt-0.5 text-sm text-muted">{k.keterangan}</p>
@@ -91,7 +91,7 @@ export default function KompetensiPrioritas({ ringkasan, stale = false, maks = M
       )}
 
       {tautan && (
-        <Link to={tautan.ke} className="mt-3 inline-flex min-h-11 items-center font-semibold text-navy-800 underline underline-offset-4">
+        <Link to={tautan.ke} className="tautan mt-3">
           {tautan.label}
         </Link>
       )}
