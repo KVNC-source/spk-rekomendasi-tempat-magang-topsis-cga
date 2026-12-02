@@ -245,6 +245,31 @@
 }
 
 @layer components {
+  /*
+   * Text links: medium weight, a thin underline a little below the text; the line thickens on hover
+   * and keyboard focus. `tautan` stands alone (44px tall tap target); `tautan-teks` sits inside a sentence.
+   */
+  .tautan,
+  .tautan-teks {
+    font-weight: 500;
+    color: var(--color-navy-800);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .tautan {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  .tautan:hover,
+  .tautan:focus-visible,
+  .tautan-teks:hover,
+  .tautan-teks:focus-visible {
+    color: var(--color-navy-950);
+    text-decoration-thickness: 2px;
+  }
+
   /* Bottom sheet (mobile) / side panel (>= 1024px). Enter with ease-out, leave with ease-in. */
   dialog.sheet[open] .sheet-panel {
     animation: sheet-up var(--duration-base) var(--ease-out-soft) backwards;

@@ -38,7 +38,7 @@ export default function KeluarButton({ compact = false, className = "" }) {
       type="button"
       onClick={handleClick}
       aria-busy={busy || undefined}
-      className={`press flex min-h-11 w-full items-center gap-3 rounded-ctl px-4 text-base font-semibold text-muted hover:bg-mist-100 hover:text-ink ${className}`}
+      className={`press flex min-h-11 w-full items-center gap-3 rounded-ctl px-4 text-base font-medium text-muted hover:bg-mist-100 hover:text-ink ${className}`}
     >
       <LogOut aria-hidden="true" size={20} strokeWidth={1.9} />
       {busy ? "Keluar…" : "Keluar"}

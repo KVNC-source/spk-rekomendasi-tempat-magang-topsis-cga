@@ -22,7 +22,7 @@ export default function Card({
 }) {
   return (
     <Tag
-      className={`rounded-card ${tones[tone]} ${padded ? "p-4 md:p-5" : ""} ${
+      className={`rounded-card ${tones[tone]} ${padded ? "p-5 lg:p-8" : ""} ${
         interactive ? "press hover:border-line-strong" : ""
       } ${className}`}
       {...rest}

@@ -31,7 +31,7 @@ export default function AdminLayout() {
             </Chip>
           </div>
           <div className="flex items-center gap-2">
-            <span className="hidden max-w-48 truncate text-sm font-semibold text-ink sm:block">{user.nama}</span>
+            <span className="hidden max-w-48 truncate text-sm font-medium text-ink sm:block">{user.nama}</span>
             <KeluarButton compact />
           </div>
         </div>
@@ -42,7 +42,7 @@ export default function AdminLayout() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `press flex min-h-12 shrink-0 items-center border-b-[3px] px-3 text-base font-semibold ${
+                `press flex min-h-12 shrink-0 items-center border-b-[3px] px-3 text-base font-medium ${
                   isActive ? "border-azure-600 text-navy-950" : "border-transparent text-muted hover:text-ink"
                 }`
               }

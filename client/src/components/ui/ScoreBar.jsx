@@ -27,7 +27,7 @@ export default function ScoreBar({
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
         <span className={`text-sm font-medium ${onDark ? "text-navy-200" : "text-muted"}`}>{label}</span>
-        <span className={`font-mono text-sm font-semibold ${onDark ? "text-mist-100" : "text-ink"}`}>
+        <span className={`font-mono text-sm font-medium ${onDark ? "text-mist-100" : "text-ink"}`}>
           {countUp ? <CountUp value={value} digits={digits} /> : formatNumber(value, digits)}
           {unit}
         </span>

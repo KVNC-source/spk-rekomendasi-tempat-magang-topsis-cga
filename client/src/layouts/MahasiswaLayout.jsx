@@ -39,9 +39,9 @@ function Sidebar() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `press flex min-h-12 items-center gap-3 rounded-ctl px-4 text-base font-semibold ${
+              `press flex min-h-12 items-center gap-3 rounded-ctl px-4 text-base font-medium ${
                 isActive
-                  ? "bg-navy-50 text-navy-900 shadow-[inset_4px_0_0_var(--color-azure-500)]"
+                  ? "bg-navy-50 text-navy-900"
                   : "text-muted hover:bg-mist-100 hover:text-ink"
               }`
             }
@@ -56,7 +56,7 @@ function Sidebar() {
         <div className="flex items-center gap-3 rounded-card bg-canvas p-3">
           <Avatar nama={user.nama} />
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-sm font-semibold text-ink">{user.nama}</p>
+            <p className="truncate text-sm font-medium text-ink">{user.nama}</p>
             {user.nim && <p className="font-mono text-xs text-muted">{user.nim}</p>}
           </div>
         </div>
@@ -100,7 +100,7 @@ function TabBar() {
               end={end}
               className={({ isActive }) =>
                 `press flex min-h-[var(--tabbar-h)] flex-col items-center justify-center gap-1 text-xs ${
-                  isActive ? "font-bold text-navy-900" : "font-semibold text-muted"
+                  isActive ? "font-medium text-navy-900" : "font-medium text-muted"
                 }`
               }
             >
