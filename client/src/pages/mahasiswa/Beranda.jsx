@@ -149,6 +149,7 @@ function PilihanTersimpan({ pilihan, item, jumlah, basi }) {
           <p className="mt-2 text-sm text-muted">
             Peringkat <span className="font-mono">{item.rank}</span> dari <span className="font-mono">{jumlah}</span>
           </p>
+          {item.rank !== 1 && <p className="mt-1 text-sm text-muted">Peringkat dihitung dari semua kriteria, bukan hanya kesesuaian kompetensi.</p>}
           {basi && <PenandaBasi>Angka ini dari perhitungan terakhir. Hitung ulang untuk hasil terbaru.</PenandaBasi>}
         </>
       ) : (

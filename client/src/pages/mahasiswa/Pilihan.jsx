@@ -93,6 +93,7 @@ export default function Pilihan() {
                     Peringkat <span className="font-mono">{item.rank}</span> dari{" "}
                     <span className="font-mono">{jumlah}</span> di rekomendasi terakhirmu
                   </p>
+                  {item.rank !== 1 && <p className="mt-1 text-sm text-muted">Peringkat dihitung dari semua kriteria, bukan hanya kesesuaian kompetensi.</p>}
 
                   <div className="mt-4">
                     {gaps.length === 0 ? (
