@@ -203,12 +203,29 @@ test('only --ya is understood; a typo is refused', () => {
   for (const salah of [['--yes'], ['-y'], ['ya'], ['--ya', '--paksa']]) assert.throws(() => bacaArgumen(salah), SeedDemoError);
 });
 
-test('production is refused unless SEED_AKUN_DEMO=ya; on a laptop it runs', () => {
-  assert.throws(() => periksaLingkungan({ NODE_ENV: 'production' }), SeedDemoError);
-  assert.throws(() => periksaLingkungan({ NODE_ENV: 'production', SEED_AKUN_DEMO: 'tidak' }), SeedDemoError);
-  assert.doesNotThrow(() => periksaLingkungan({ NODE_ENV: 'production', SEED_AKUN_DEMO: 'ya' }));
-  assert.doesNotThrow(() => periksaLingkungan({}));
-  assert.throws(() => periksaLingkungan({ SEED_AKUN_DEMO: 'yes' }), SeedDemoError, 'a typo is never consent');
+const DB_LAPTOP = 'postgresql://u:p@localhost:5432/spk_magang';
+const DB_NEON = 'postgresql://u:p@ep-contoh-123.ap-southeast-1.aws.neon.tech/neondb?sslmode=require';
+
+test('production is refused unless SEED_AKUN_DEMO=ya; on a laptop database it runs', () => {
+  assert.throws(() => periksaLingkungan({ NODE_ENV: 'production', DATABASE_URL: DB_LAPTOP }), /NODE_ENV=production/);
+  assert.throws(() => periksaLingkungan({ NODE_ENV: 'production', DATABASE_URL: DB_NEON, SEED_AKUN_DEMO: 'tidak' }), SeedDemoError);
+  assert.doesNotThrow(() => periksaLingkungan({ NODE_ENV: 'production', DATABASE_URL: DB_NEON, SEED_AKUN_DEMO: 'ya' }));
+  assert.doesNotThrow(() => periksaLingkungan({ DATABASE_URL: DB_LAPTOP }));
+  assert.doesNotThrow(() => periksaLingkungan({ DATABASE_URL: 'postgresql://u:p@127.0.0.1:5432/x' }));
+  assert.throws(() => periksaLingkungan({ DATABASE_URL: DB_LAPTOP, SEED_AKUN_DEMO: 'yes' }), SeedDemoError, 'a typo is never consent');
+});
+
+test('a database that is not on this laptop is refused even without NODE_ENV, unless SEED_AKUN_DEMO=ya', () => {
+  // The case it is for: an env file pointing at Neon that forgot NODE_ENV=production.
+  assert.throws(() => periksaLingkungan({ DATABASE_URL: DB_NEON }), /bukan database di laptop ini/);
+  assert.throws(() => periksaLingkungan({ DATABASE_URL: 'postgresql://u:p@192.168.1.20:5432/x' }), SeedDemoError);
+  assert.doesNotThrow(() => periksaLingkungan({ DATABASE_URL: DB_NEON, SEED_AKUN_DEMO: 'ya' }));
+  // No readable target: refused too, rather than guessed.
+  for (const DATABASE_URL of [undefined, '', 'bukan-url', 'mysql://u:p@localhost/x']) {
+    assert.throws(() => periksaLingkungan({ DATABASE_URL }), /DATABASE_URL kosong atau tidak terbaca/);
+  }
+  // The message names the host only, never the user or password.
+  assert.throws(() => periksaLingkungan({ DATABASE_URL: DB_NEON }), (err) => !/u:p|p@/.test(err.message));
 });
 
 // --- the whole run, on the in-memory database

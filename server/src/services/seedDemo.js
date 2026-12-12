@@ -11,10 +11,12 @@
  *    (its profile fingerprint no longer matches, lib/sidikJari.js).
  *  - Everything is checked first; with one problem nothing is written. Without `ya` nothing is
  *    written at all; with it, everything is written in one transaction.
- *  - In production (NODE_ENV=production) it refuses to run unless SEED_AKUN_DEMO=ya, because the
- *    demo password is public (README).
+ *  - It refuses to run in production (NODE_ENV=production) and against any database that is not on
+ *    this laptop (DATABASE_URL host other than localhost), unless SEED_AKUN_DEMO=ya, because the demo
+ *    password is public (README). The second check also holds when an env file forgot NODE_ENV.
  */
 import { BIDANG } from '../engine/src/config.js';
+import { targetDatabase } from '../lib/dbTarget.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
 import { tetap } from '../lib/sidikJari.js';
 import { PASSWORD_MIN, PASSWORD_MAKS, normalisasiEmail } from './validasi-daftar.js';
@@ -36,14 +38,26 @@ export function bacaArgumen(argv) {
   return { ya: argv.includes('--ya') };
 }
 
-/** Throws when this environment may not get demo accounts: production needs SEED_AKUN_DEMO=ya. */
+/**
+ * Throws when this environment may not get demo accounts. Production (NODE_ENV=production) and a
+ * database that is not on this laptop (or a DATABASE_URL that cannot be read) both need SEED_AKUN_DEMO=ya.
+ */
 export function periksaLingkungan(env = process.env) {
   const nilai = (env.SEED_AKUN_DEMO ?? '').trim();
   if (nilai !== '' && nilai !== 'ya') throw new SeedDemoError('SEED_AKUN_DEMO hanya boleh "ya" atau kosong.');
-  if (env.NODE_ENV === 'production' && nilai !== 'ya') {
+  if (nilai === 'ya') return;
+  if (env.NODE_ENV === 'production') {
     throw new SeedDemoError(
       'Ini produksi (NODE_ENV=production). Akun demo memakai kata sandi yang tertulis di README, ' +
         'jadi seed-demo hanya berjalan di produksi bila SEED_AKUN_DEMO=ya.'
+    );
+  }
+  const target = targetDatabase(env.DATABASE_URL);
+  if (!target) throw new SeedDemoError('DATABASE_URL kosong atau tidak terbaca, jadi seed-demo tidak tahu database tujuannya.');
+  if (!target.lokal) {
+    throw new SeedDemoError(
+      `Database tujuan (${target.host}) bukan database di laptop ini. Akun demo memakai kata sandi yang tertulis ` +
+        'di README, jadi seed-demo hanya berjalan di database lain bila SEED_AKUN_DEMO=ya.'
     );
   }
 }

@@ -23,6 +23,6 @@ Kata sandi keempat akun: `DemoMagang2026`
   ```
 
   Akun yang sudah ada diperbarui, tidak dibuat ganda. Akun lain, tempat magang, kebutuhan kompetensi, kriteria dan bobot tidak disentuh.
-- Di produksi (`NODE_ENV=production`) skrip ini menolak berjalan kecuali `SEED_AKUN_DEMO=ya`, karena kata sandinya tertulis di sini.
+- Skrip ini menolak berjalan di produksi (`NODE_ENV=production`) dan terhadap database yang bukan di laptop ini (misalnya Neon), kecuali `SEED_AKUN_DEMO=ya`, karena kata sandinya tertulis di sini.
 - Akun demo bisa dihapus setelah penelitian dengan `npm run hapus-akun`.
 - Kata sandi administrator **tidak** ditulis di sini. Kata sandi itu hanya ada di `server/.env` (`SEED_PASSWORD_ADMIN`) dan dipasang oleh `npm run seed`.

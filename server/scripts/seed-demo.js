@@ -6,8 +6,8 @@
  *
  * Accounts are matched by email: a missing one is created, an existing one gets the demo password,
  * profile and kompetensi levels set again (never duplicated). No other account, tempat magang,
- * kebutuhan, kompetensi, kriteria or weight is written. In production (NODE_ENV=production) it
- * refuses to run unless SEED_AKUN_DEMO=ya.
+ * kebutuhan, kompetensi, kriteria or weight is written. In production (NODE_ENV=production), and
+ * against a database that is not on this laptop, it refuses to run unless SEED_AKUN_DEMO=ya.
  *
  * The demo password below is shared by the four demo accounts and is public on purpose (README,
  * "Akun demo"). It is NOT the administrator password, which only lives in server/.env.
