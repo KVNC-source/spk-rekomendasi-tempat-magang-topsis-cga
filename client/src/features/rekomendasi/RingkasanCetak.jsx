@@ -11,14 +11,17 @@ const bobotText = (bobot) => (typeof bobot === "number" ? `${formatNumber(bobot,
 const tipeText = (tipe) => (tipe === "cost" ? "Cost" : tipe === "benefit" ? "Benefit" : "–");
 
 const th = "border border-black/60 bg-neutral-100 px-2 py-[3px] text-left text-[9pt] font-semibold";
-const td = "border border-black/60 px-2 py-[3px] align-top";
+const td = "border border-black/60 px-2 py-[3px] align-top break-words";
 const h2 = "mb-1.5 mt-3 break-after-avoid border-b border-black/50 pb-0.5 text-[11pt] font-semibold";
+
+/** Print-only label overrides; the screen pages keep the names in KRITERIA. */
+const NAMA_CETAK = { C3: "IPK" };
 
 function Baris({ label, children }) {
   return (
     <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 py-0.5">
       <dt className="text-black/70">{label}</dt>
-      <dd className="min-w-0 break-words font-medium">{children}</dd>
+      <dd className="min-w-0 font-medium [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -79,12 +82,17 @@ export default function RingkasanCetak({ mahasiswa, pilihan, item, jumlah, hasil
             ["Nilai akhir (Ci)", formatNumber(item.ci, 3)],
             ["Kesesuaian kompetensi (C1)", `${formatNumber(item.values.C1, 1)}%`],
           ].map(([label, nilai]) => (
-            <div key={label} className="break-inside-avoid border border-black/60 px-3 py-2">
-              <p className="text-[8.5pt] text-black/70">{label}</p>
-              <p className="mt-0.5 font-mono text-[14pt] font-semibold">{nilai}</p>
+            <div key={label} className="min-w-0 break-inside-avoid border border-black/60 px-3 py-2">
+              <p className="break-words text-[8.5pt] text-black/70">{label}</p>
+              <p className="mt-0.5 break-words font-mono text-[14pt] font-semibold">{nilai}</p>
             </div>
           ))}
         </div>
+        {item.rank !== 1 && (
+          <p className="mt-1.5 text-[8.5pt] text-black/70">
+            Peringkat dihitung dari semua kriteria, bukan hanya kesesuaian kompetensi.
+          </p>
+        )}
         <p className="mt-1.5 text-[8.5pt] text-black/70">
           Ci adalah nilai relatif terhadap tempat magang lain di daftar rekomendasi. C1 adalah tingkat kesesuaian
           kompetensi (0–100%).
@@ -95,7 +103,14 @@ export default function RingkasanCetak({ mahasiswa, pilihan, item, jumlah, hasil
         <h2 id="cetak-kriteria" className={h2}>
           Nilai kriteria dan bobot yang dipakai
         </h2>
-        <table className="w-full border-collapse text-[9.5pt]">
+        <table className="w-full table-fixed border-collapse text-[9.5pt]">
+          <colgroup>
+            <col className="w-[9%]" />
+            <col className="w-[31%]" />
+            <col className="w-[13%]" />
+            <col className="w-[29%]" />
+            <col className="w-[18%]" />
+          </colgroup>
           <thead>
             <tr>
               <th className={th}>Kode</th>
@@ -112,7 +127,7 @@ export default function RingkasanCetak({ mahasiswa, pilihan, item, jumlah, hasil
               return (
                 <tr key={k.code} className="break-inside-avoid">
                   <td className={`${td} font-mono`}>{k.code}</td>
-                  <td className={td}>{k.nama}</td>
+                  <td className={td}>{NAMA_CETAK[k.code] ?? k.nama}</td>
                   <td className={td}>{tipeText(dipakai?.type)}</td>
                   <td className={`${td} font-mono`}>
                     {perkiraan ? "≈ " : ""}

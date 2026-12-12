@@ -358,6 +358,15 @@
     min-height: 0 !important;
   }
 
+  /* Keep the shell, its content column and main to the page width, so nothing is cut off. */
+  .layout-shell,
+  .layout-shell > div,
+  .layout-shell main {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
   *,
   *::before,
   *::after {
