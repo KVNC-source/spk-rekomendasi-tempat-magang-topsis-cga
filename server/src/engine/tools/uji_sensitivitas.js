@@ -1,12 +1,13 @@
 /**
- * Uji pendahuluan analisis sensitivitas TOPSIS (Subbab 3.9.3).
+ * Uji analisis sensitivitas TOPSIS (Subbab 3.9.3).
  *
  * Hanya pengujian. Memakai engine apa adanya (src/matrix.js, src/topsis.js), bobot dari
  * criteriaC1C7() dan pemetaan C2 dari src/config.js yang berlaku saat dijalankan; tidak
  * mengubah engine, config, bobot, pemetaan C2, database, data/dataset.json, atau tampilan.
  *
- * Urutan dasar: kriteria criteriaC1C7() tanpa KRITERIA_DIHAPUS (C3, C7), bobot sisa
- * dinormalisasi ulang secara proporsional. C5/C6 kosong diisi median oleh engine.
+ * Urutan dasar: ketujuh kriteria criteriaC1C7() dengan bobot hasil validasi (C1-C7 final).
+ * KRITERIA_DIHAPUS kosong; isi hanya untuk menguji tanpa kriteria tertentu (bobot sisa lalu
+ * dinormalisasi ulang secara proporsional). C5/C6 kosong diisi median oleh engine.
  *
  * Skenario (masing-masing mengubah satu hal dari dasar):
  *   - Bobot: setiap kriteria dikali FAKTOR_BOBOT; bobot kriteria lain disesuaikan
@@ -27,7 +28,7 @@ import { recommend, computeImputationValues } from '../src/matrix.js';
 import { criteriaC1C7 } from '../src/topsis.js';
 
 const PROFIL_DIPAKAI = ['CONTOH-WEB-MANADO', 'CONTOH-DATA-JAKARTA'];
-const KRITERIA_DIHAPUS = ['C3', 'C7'];
+const KRITERIA_DIHAPUS = []; // kriteria final: C1-C7 tetap dipakai (keputusan dosen pembimbing)
 const FAKTOR_BOBOT = [0.8, 0.9, 1.1, 1.2];
 const TOP = 5;
 const TIE = 1e-12; // Ci closer than this counts as a tie (average rank)
@@ -143,6 +144,9 @@ for (const p of profilUji) {
   const rankDasar = new Map(dasarOut.ranking.map((r) => [r.id, r.rank]));
   const rataDasar = peringkatRata(dasarOut.ranking);
   const topDasar = dasarOut.ranking.slice(0, TOP).map((r) => r.id);
+  const ciDasar = new Map(dasarOut.ranking.map((r) => [r.id, r.ci]));
+  // Criteria whose value is the same for every alternative of this student (C3, C7).
+  const konstan = dasar.map((c) => c.code).filter((code) => new Set(dasarOut.ranking.map((r) => r.values[code])).size === 1);
 
   const baris = perSkenario.map(({ s, out }) => {
     if (out.ranking.length !== ids.length) throw new Error(`Jumlah alternatif berbeda di skenario ${s.id}`);
@@ -165,10 +169,11 @@ for (const p of profilUji) {
       rho: spearman(rataDasar, rata, ids),
       maksGeser,
       tergeser: geser.filter((g) => Math.abs(g.d) === maksGeser && maksGeser > 0),
+      selisihCi: Math.max(...out.ranking.map((r) => Math.abs(r.ci - ciDasar.get(r.id)))),
       seri: out.ranking.filter((r, i, arr) => i > 0 && Math.abs(r.ci - arr[i - 1].ci) < TIE).length,
     };
   });
-  hasil.push({ p, ids, baris, topDasar, dasarOut });
+  hasil.push({ p, ids, baris, topDasar, dasarOut, konstan });
 }
 
 if (JSON.stringify(datasetAsli) !== sidikAsli) throw new Error('Dataset asli berubah di memori; uji dibatalkan.');
@@ -179,8 +184,8 @@ const bobotTeks = (criteria) => criteria.map((c) => koma(c.weight, 4)).join(' / 
 const teksGeser = (b) => {
   if (b.maksGeser === 0) return '0';
   const arah = (g) => `${g.id} ${g.d > 0 ? 'naik' : 'turun'} ${Math.abs(g.d)} (${g.dari}→${g.ke})`;
-  const tampil = b.tergeser.slice(0, 3).map(arah).join('; ');
-  return b.tergeser.length > 3 ? `${tampil}; +${b.tergeser.length - 3} lainnya` : tampil;
+  const tampil = b.tergeser.slice(0, 2).map(arah).join('; ');
+  return b.tergeser.length > 2 ? `${tampil}; +${b.tergeser.length - 2} lainnya` : tampil;
 };
 const teksTop = (b) => {
   const inti = `${b.sama} dari ${TOP}`;
@@ -189,21 +194,22 @@ const teksTop = (b) => {
 
 // --- Markdown ----------------------------------------------------------------------------------
 const md = [];
-md.push('# Uji pendahuluan analisis sensitivitas TOPSIS');
+md.push('# Uji analisis sensitivitas TOPSIS');
 md.push('');
-md.push('> **Uji pendahuluan.** Urutan dasar memakai 5 kriteria tanpa C3 dan C7 serta pemetaan C2 yang berlaku sekarang. ' +
-  'Penghapusan C3/C7 dan pemetaan C2 (nilai serumpun dan pasangan bidang) belum disetujui dosen pembimbing, ' +
-  'sehingga angka di bawah ini perlu dihitung ulang setelah keputusan itu.');
+md.push('> **Catatan.** Kriteria C1–C7 dan bobotnya sudah final (bobot hasil validasi). ' +
+  'Pemetaan C2 (nilai 50 untuk bidang serumpun dan daftar pasangan bidang serumpun di config.js) masih menunggu konfirmasi dosen pembimbing, ' +
+  'sehingga angka di bawah ini perlu dihitung ulang bila pemetaan itu berubah.');
 md.push('');
 md.push(`Data: \`${datasetAsli.meta?.sumber ?? 'dataset.json'}\` (dibuat ${datasetAsli.meta?.dibuat ?? '-'}), ${hasil[0].ids.length} alternatif setelah filter engine. ` +
   `Profil: ${PROFIL_DIPAKAI.join(' dan ')} (data/profil_contoh.json).`);
 md.push('');
 md.push('## Metode');
 md.push('');
-md.push(`- **Dasar:** ${dasar.map((c) => `${c.code} ${koma(c.weight, 3)}`).join('; ')} (bobot criteriaC1C7() tanpa ${KRITERIA_DIHAPUS.join(' dan ')}, dibagi ${koma(totalSisa, 2)}). ` +
+md.push(`- **Dasar:** ${dasar.length} kriteria, ${dasar.map((c) => `${c.code} ${koma(c.weight, 2)}`).join('; ')} ` +
+  (KRITERIA_DIHAPUS.length ? `(bobot criteriaC1C7() tanpa ${KRITERIA_DIHAPUS.join(' dan ')}, dibagi ${koma(totalSisa, 2)}). ` : '(bobot hasil validasi, dibaca dari criteriaC1C7()). ') +
   `C5/C6 kosong diisi median oleh engine (C5 ${koma(statistik.C5.median, 2)}, C6 ${koma(statistik.C6.median, 2)}).`);
 md.push(`- **Skenario bobot (${dasar.length * FAKTOR_BOBOT.length}):** bobot satu kriteria dikali ${FAKTOR_BOBOT.map((f) => koma(f, 1)).join('; ')}; ` +
-  'bobot empat kriteria lain disesuaikan proporsional agar total tetap 1: w′ⱼ = wⱼ × (1 − w′ₖ) / (1 − wₖ). Nilai pengganti tetap median.');
+  `bobot ${dasar.length - 1} kriteria lain disesuaikan proporsional agar total tetap 1: w′ⱼ = wⱼ × (1 − w′ₖ) / (1 − wₖ). Nilai pengganti tetap median.`);
 md.push(`- **Skenario nilai pengganti (4):** C5 atau C6 yang kosong diisi nilai minimum atau maksimum dari lowongan berstatus Dipakai yang nilainya terisi (dihitung dari data). Bobot tetap bobot dasar.`);
 md.push('- **Cara menjalankan skenario nilai pengganti:** engine tidak punya opsi untuk mengganti nilai pengganti, jadi nilai kosong diisi pada **salinan dataset di memori** sebelum `recommend()` dipanggil. ' +
   'Engine lalu memakai nilai itu seperti nilai terisi; Ci dan peringkatnya sama dengan bila engine mengimputasi nilai tersebut. **`data/dataset.json` tidak diubah** (skrip juga memeriksa bahwa dataset asli di memori tidak berubah).');
@@ -213,6 +219,18 @@ md.push(`- **ρ Spearman:** atas ${hasil[0].ids.length} peringkat. Peringkat dib
   'dengan Rᵢ peringkat tempat i di dasar dan Sᵢ di skenario. Tanpa seri, rumus ini sama dengan ρ = 1 − 6Σdᵢ² / (n(n² − 1)).');
 md.push('- **Pergeseran terbesar:** selisih posisi terbesar antara peringkat dasar dan skenario (naik = posisi lebih baik).');
 md.push('');
+{
+  const kode = [...new Set(hasil.flatMap((h) => h.konstan))];
+  if (kode.length) {
+    const cek = hasil.flatMap((h) => h.baris.filter((b) => b.s.jenis === 'bobot' && h.konstan.some((k) => b.s.id.startsWith(k + 'x'))));
+    const semuaSatu = cek.every((b) => Math.abs(b.rho - 1) < 1e-12 && b.maksGeser === 0);
+    const selisihMaks = Math.max(...cek.map((b) => b.selisihCi));
+    md.push(`**Skenario bobot ${kode.join(' dan ')}.** ${kode.join(' dan ')} bernilai konstan untuk satu mahasiswa (sama di semua alternatif), sehingga mengubah bobotnya diharapkan menghasilkan ρ = 1 tanpa pergeseran peringkat. ` +
+      `Hasil: ${semuaSatu ? 'sesuai harapan' : '**tidak sesuai harapan**'}; di ${cek.length} skenario (${FAKTOR_BOBOT.length} faktor × ${kode.length} kriteria × ${hasil.length} profil) ` +
+      `${semuaSatu ? 'semuanya ρ = 1 dan tidak ada tempat yang bergeser' : 'ada yang ρ ≠ 1 atau ada pergeseran'}; selisih Ci terbesar terhadap dasar ${selisihMaks === 0 ? '0' : selisihMaks.toExponential(2).replace('.', ',')} (batas ketelitian aritmetika komputer).`);
+    md.push('');
+  }
+}
 md.push('### Nilai pengganti dari data');
 md.push('');
 md.push('| Kriteria | Kolom | Terisi | Kosong | Minimum | Median (dasar) | Maksimum |');
