@@ -14,4 +14,5 @@ export { default as SegmentedProgress } from "./SegmentedProgress";
 export { default as Skeleton } from "./Skeleton";
 export { default as StatCard } from "./StatCard";
 export { default as Divider } from "./Divider";
+export { default as Wordmark } from "./Wordmark";
 export { default as PageHeader } from "./PageHeader";

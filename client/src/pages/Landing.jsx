@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { BriefcaseBusiness, ChevronDown, ClipboardPenLine, Compass, ListChecks, Target, UserCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BrandMark, Button, Chip, ScoreBar } from "../components/ui";
+import { BrandMark, Button, Chip, ScoreBar, Wordmark } from "../components/ui";
 
 // Sample cards for the preview. The company names are made up and say so ("Contoh").
 const CONTOH = [
@@ -128,8 +128,8 @@ export default function Landing() {
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex min-h-11 items-center gap-2.5 rounded-ctl">
-          <BrandMark className="size-9 shrink-0" />
-          <span className="whitespace-nowrap text-lg font-semibold text-navy-900">SPK Magang</span>
+          <BrandMark className="size-9" label="" />
+          <Wordmark className="text-[19px]" />
         </Link>
         <nav aria-label="Akun" className="flex shrink-0 items-center gap-2">
           <Button to="/masuk" variant="outline">
@@ -230,7 +230,7 @@ export default function Landing() {
 
       <footer className="border-t border-mist-200">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-6 text-sm text-muted sm:flex-row sm:justify-between sm:px-6 lg:px-8">
-          <span>SPK Magang</span>
+          <span>KompasMagang</span>
           <span>Sistem pendukung keputusan, bukan pengambil keputusan.</span>
         </div>
       </footer>

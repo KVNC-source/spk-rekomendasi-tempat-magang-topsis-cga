@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /*
- * SPK Magang — design tokens.
+ * KompasMagang — design tokens.
  *
  * Identity: deep navy as the primary, a clear azure blue for the main action and
  * highlights, cool blue-grey ground, near-black navy ink. Coral is kept only for
@@ -56,6 +56,10 @@
   --color-coral-700: #a33518;
 
   /* Semantic */
+  /* KompasMagang wordmark: "Kompas" ink and the "Magang" label (white on it 6.3:1). */
+  --color-brand-ink: #13233d;
+  --color-brand-label: #2f5fa7;
+
   --color-ink: #0d1b2e;
   --color-muted: #475569;
   --color-canvas: #faf8f5;

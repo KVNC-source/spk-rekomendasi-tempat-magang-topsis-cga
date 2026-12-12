@@ -3,7 +3,7 @@ import { ArrowLeft, CircleAlert, ServerOff } from "lucide-react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useMock } from "../api/profil";
 import { ApiError } from "../api/http";
-import { BrandMark, Button, Card, EmptyState, SelectField, TextField } from "../components/ui";
+import { BrandMark, Button, Card, EmptyState, SelectField, TextField, Wordmark } from "../components/ui";
 import { homeFor, TUJUAN_SETELAH_DAFTAR, useAuth } from "../features/auth/useAuth";
 import { TEKS_PERSETUJUAN, URUTAN_FIELD, pilihanAngkatan, validasiFormDaftar } from "../features/auth/validasiDaftar";
 
@@ -76,13 +76,13 @@ export default function Daftar() {
     <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8">
       <div className="w-full max-w-md">
         <Link to="/" className="mx-auto mb-6 flex min-h-11 w-fit items-center gap-2.5 rounded-ctl">
-          <BrandMark className="size-10" />
-          <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
+          <BrandMark className="size-10" label="" />
+          <Wordmark className="text-xl" />
         </Link>
 
         <Card className="p-6 md:p-8">
         <h1 className="text-3xl font-semibold leading-tight tracking-tight text-navy-900 lg:text-4xl">Daftar</h1>
-        <p className="mt-2 text-base text-muted">Buat akun mahasiswa untuk mencoba SPK Magang.</p>
+        <p className="mt-2 text-base text-muted">Buat akun mahasiswa untuk mencoba KompasMagang.</p>
 
         {useMock ? (
           <EmptyState

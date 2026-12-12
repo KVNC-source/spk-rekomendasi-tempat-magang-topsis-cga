@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, CircleAlert } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { BrandMark, Button, Card, TextField } from "../components/ui";
+import { BrandMark, Button, Card, TextField, Wordmark } from "../components/ui";
 import { homeFor, insideArea, useAuth } from "../features/auth/useAuth";
 
 /** Where to go after login: the page the visitor was sent away from, if their role may use it. */
@@ -56,8 +56,8 @@ export default function Masuk() {
     <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-8">
       <div className="w-full max-w-md">
         <Link to="/" className="mx-auto mb-6 flex min-h-11 w-fit items-center gap-2.5 rounded-ctl">
-          <BrandMark className="size-10" />
-          <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
+          <BrandMark className="size-10" label="" />
+          <Wordmark className="text-xl" />
         </Link>
 
         <Card className="p-6 md:p-8">

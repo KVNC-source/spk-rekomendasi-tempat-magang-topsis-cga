@@ -1,4 +1,4 @@
-# Memasang SPK Magang di internet (Render + Neon)
+# Memasang KompasMagang di internet (Render + Neon)
 
 Panduan ini untuk pemula. Hasil akhirnya: satu alamat web (misalnya `https://spk-magang.onrender.com`) yang
 menyajikan situs **dan** API-nya, dengan database PostgreSQL di Neon. Aplikasi di laptop tidak berubah:

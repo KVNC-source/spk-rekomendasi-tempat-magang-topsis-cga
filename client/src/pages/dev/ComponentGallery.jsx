@@ -33,7 +33,7 @@ export default function ComponentGallery() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 md:px-8">
-      <h1 className="font-display text-3xl font-semibold text-ink">Komponen SPK Magang</h1>
+      <h1 className="font-display text-3xl font-semibold text-ink">Komponen KompasMagang</h1>
 
       <Section title="Button">
         <div className="flex flex-wrap gap-2">

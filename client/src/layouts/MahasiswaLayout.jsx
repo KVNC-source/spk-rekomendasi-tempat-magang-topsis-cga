@@ -1,6 +1,6 @@
 import { BookmarkCheck, ClipboardPenLine, Compass, House } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
-import { BrandMark } from "../components/ui";
+import { BrandMark, Wordmark } from "../components/ui";
 import KeluarButton from "../features/auth/KeluarButton";
 import { useAuth } from "../features/auth/useAuth";
 import { inisial } from "../lib/format";
@@ -28,8 +28,8 @@ function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh flex-col border-r border-mist-200 bg-surface p-5 lg:flex print:hidden">
       <div className="flex items-center gap-2.5 px-1 pb-8 pt-1">
-        <BrandMark className="size-9" />
-        <p className="text-lg font-semibold text-navy-900">SPK Magang</p>
+        <BrandMark className="size-9" label="" />
+        <p><Wordmark className="text-[19px]" /></p>
       </div>
 
       <nav aria-label="Menu mahasiswa" className="flex flex-col gap-1">
@@ -71,8 +71,8 @@ function TopBar() {
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between border-b border-mist-200 bg-canvas px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] lg:hidden print:hidden">
       <div className="flex items-center gap-2.5">
-        <BrandMark className="size-9" />
-        <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
+        <BrandMark className="size-9" label="" />
+        <Wordmark className="text-[19px]" />
       </div>
       <span className="flex items-center gap-1">
         <span className="sr-only">

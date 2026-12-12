@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BrandMark, Chip } from "../components/ui";
+import { BrandMark, Chip, Wordmark } from "../components/ui";
 import KeluarButton from "../features/auth/KeluarButton";
 import { useAuth } from "../features/auth/useAuth";
 
@@ -24,8 +24,8 @@ export default function AdminLayout() {
       <header className="sticky top-0 z-20 border-b border-mist-200 bg-surface pt-[env(safe-area-inset-top)]">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5 md:px-8">
           <div className="flex items-center gap-2.5">
-            <BrandMark className="size-9" />
-            <span className="text-lg font-semibold text-navy-900">SPK Magang</span>
+            <BrandMark className="size-9" label="" />
+            <Wordmark className="text-[19px]" />
             <Chip tone="navy" className="ml-1">
               Administrator
             </Chip>

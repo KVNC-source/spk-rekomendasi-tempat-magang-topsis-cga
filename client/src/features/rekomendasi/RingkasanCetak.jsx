@@ -1,3 +1,4 @@
+import { Wordmark } from "../../components/ui";
 import { formatDate, formatNumber, formatTime } from "../../lib/format";
 import { gapStatus, levelLabel } from "../../lib/levels";
 import { KRITERIA } from "./kriteria";
@@ -41,7 +42,9 @@ export default function RingkasanCetak({ mahasiswa, pilihan, item, jumlah, hasil
   return (
     <article aria-label="Ringkasan kompatibilitas tempat magang" className="text-[10pt] leading-snug text-black">
       <header className="border-b-2 border-black pb-2">
-        <p className="text-[9pt] font-semibold">SPK Magang</p>
+        <p className="text-[11pt]">
+          <Wordmark variant="cetak" />
+        </p>
         <h1 className="mt-1 text-[18pt] font-semibold leading-tight">Ringkasan Kompatibilitas Tempat Magang</h1>
         <p className="mt-1 text-[9pt] text-black/70">
           Dihitung pada {formatDate(hasil.dihitungPada)}, pukul {formatTime(dihitung)}
